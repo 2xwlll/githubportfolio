@@ -51,7 +51,7 @@ export default function Hero() {
             <p className="sr-only">I build physically informed machine-learning tools for astronomy, studying black holes, galaxies, and radio technosignatures through reproducible code.</p>
             <p key={rotationCount} aria-hidden="true" className={`${rotationCount > 0 ? "identity-line " : ""}text-xl font-light leading-9 text-cyan-100 sm:text-2xl`}>{identityLines[workIndex]}</p>
           </div>
-          <p className="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">Studying AGN ionization cones at UTSA. Summer 2026 NSF REU researcher with Breakthrough Listen at Berkeley.</p>
+          <p className="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">Undergraduate Researcher at UT San Antonio</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/#research" className="button-sweep rounded-full bg-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200">Explore my research <span aria-hidden="true">↓</span></Link>
             <Link href="/cv" className="button-sweep rounded-full border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-white/10">View curriculum vitae</Link>
