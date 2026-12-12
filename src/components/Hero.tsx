@@ -45,7 +45,6 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
         <div className="max-w-3xl">
           <Image src="/images/profile/highres_headshot.jpg" alt="William Eric Olson" width={128} height={128} priority className="mb-7 mt-5 h-28 w-28 rounded-[2rem] border-2 border-cyan-100/50 object-cover object-center shadow-2xl shadow-cyan-950/50 sm:h-32 sm:w-32" />
-          <p className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[.25em] text-cyan-200"><span className="h-px w-10 bg-cyan-300" /> Astrophysics Undergraduate Researcher</p>
           <h1 className="max-w-2xl text-5xl font-black leading-[.9] tracking-[-.055em] text-white sm:text-7xl lg:text-8xl">William<br /><span className="text-cyan-100">Eric Olson</span></h1>
           <div className="mt-8 flex min-h-[5.5rem] max-w-2xl items-start sm:min-h-[4.5rem]">
             <p className="sr-only">I build physically informed machine-learning tools for astronomy, studying black holes, galaxies, and radio technosignatures through reproducible code.</p>
@@ -53,12 +52,11 @@ export default function Hero() {
           </div>
           <p className="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">Undergraduate Researcher at UT San Antonio</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/#research" className="button-sweep rounded-full bg-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200">Explore my research <span aria-hidden="true">↓</span></Link>
-            <Link href="/cv" className="button-sweep rounded-full border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-white/10">View curriculum vitae</Link>
+            <Link href="/#research" className="button-sweep rounded-full bg-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200">Research <span aria-hidden="true">↓</span></Link>
+            <Link href="/cv" className="button-sweep rounded-full border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-white/10">View CV</Link>
             <Link href="/publications" className="rounded-full px-4 py-3.5 text-sm font-semibold text-cyan-200 transition hover:text-white">Research outputs <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
-        <div className="mt-16 flex items-center gap-4 text-xs uppercase tracking-[.2em] text-slate-400"><span className="h-px w-14 bg-slate-600" /> Research, projects, and background</div>
       </div>
     </section>
   );

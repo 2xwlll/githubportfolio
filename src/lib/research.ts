@@ -15,7 +15,7 @@ export type ResearchTopic = {
   methods: string[];
   progress: string[];
   nextSteps: string[];
-  resources?: { label: string; href: string; detail: string }[];
+  resources?: { label: string; href: string; detail: string; cardLabel?: string }[];
   contribution?: { role: string; work: string[]; evidence: string; scope: string };
 };
 
@@ -31,10 +31,10 @@ export const researchTopics: ResearchTopic[] = [
     shortTitle: "AGN",
     title: "Active Galactic Nuclei",
     eyebrow: "Galaxies · black holes · feedback",
-    summary: "Finding the structures carved by accreting supermassive black holes—and connecting their morphology to the physics of galaxy evolution.",
-    whyItMatters: "Ionization cones show us where radiation from an accreting supermassive black hole escapes into its surroundings. Their shape can reveal the geometry and obscuration of the nucleus, while their reach helps us investigate how an AGN interacts with gas across its host galaxy.",
-    challenge: "Cones do not arrive as clean geometric shapes. Projection effects, host-galaxy contamination, clumpy gas, irregular morphologies, and observational noise can all obscure their boundaries. Manual inspection and model-dependent fitting also make it difficult to analyze large samples consistently.",
-    introduction: "My current work focuses on the systematic identification of AGN ionization cones. These extended regions of ionized gas trace where radiation from an active nucleus escapes into its host galaxy. I am developing a physically motivated machine-learning framework that can recognize these structures in astronomical imaging while remaining connected to the geometry and physics that produce them.",
+    summary: "I use machine learning to trace ionization cones in telescope images of active galaxies.",
+    whyItMatters: "Ionization cones trace where radiation from an accreting supermassive black hole escapes. Their shape and extent can reveal how the nucleus is obscured and how its radiation affects gas in the host galaxy.",
+    challenge: "Clumpy gas, projection effects, galaxy light, and noise obscure cone boundaries. Manual tracing and model fitting are hard to apply consistently across large samples.",
+    introduction: "I train a model on simulated cones with known geometry, then test whether it can recover cone angles from telescope images.",
     image: "/images/research/ngc1068_prediction.png",
     imageAlt: "Model prediction for the active galaxy NGC 1068",
     status: "Active research",
@@ -63,9 +63,9 @@ export const researchTopics: ResearchTopic[] = [
       "Test how robustly recovered morphology can support large, consistently analyzed AGN samples.",
     ],
     resources: [
-      { label: "Try the cone mini-lab", href: "/observatory/cones", detail: "Mark a cone, reveal a frozen prediction, and inspect the comparison · Interactive" },
-      { label: "View research poster", href: "/presentations/20260508_A%20Physically%20Motivated%20Machine%20Learning%20Framework%20for%20Systematic%20Identification%20of%20AGN%20Ionization%20Cones_olsonwilliam_21.pdf", detail: "Methods, validation results, and the NGC 1068 proof of concept · PDF" },
-      { label: "View the analysis code", href: "https://github.com/2xwlll/IonizationCone-Automation", detail: "Synthetic data, U-Net segmentation, and geometric measurements · GitHub" },
+      { label: "Try the cone mini-lab", cardLabel: "Cone lab", href: "/observatory/cones", detail: "Mark a cone, reveal a frozen prediction, and inspect the comparison · Interactive" },
+      { label: "View research poster", cardLabel: "Poster (PDF)", href: "/presentations/20260508_A%20Physically%20Motivated%20Machine%20Learning%20Framework%20for%20Systematic%20Identification%20of%20AGN%20Ionization%20Cones_olsonwilliam_21.pdf", detail: "Methods, validation results, and the NGC 1068 proof of concept · PDF" },
+      { label: "View the analysis code", cardLabel: "GitHub", href: "https://github.com/2xwlll/IonizationCone-Automation", detail: "Synthetic data, U-Net segmentation, and geometric measurements · GitHub" },
     ],
   },
   {
@@ -79,10 +79,10 @@ export const researchTopics: ResearchTopic[] = [
     shortTitle: "SETI",
     title: "Search for Extraterrestrial Intelligence",
     eyebrow: "Radio astronomy · technosignatures · signal processing",
-    summary: "Searching radio observations for narrowband drifting signals that stand out from terrestrial interference and cosmic noise.",
-    whyItMatters: "A credible technosignature search asks whether a signal is better explained by technology than by known astrophysical or terrestrial sources. Radio observations give us a powerful way to conduct that search systematically across wide frequency ranges and many targets.",
-    challenge: "The data volume is large, candidate signals can be weak, and human technology fills the radio spectrum with interference. Real signals can also drift in frequency with time, so a useful pipeline must preserve that behavior while reducing raw telescope recordings into products that can be inspected and searched.",
-    introduction: "During my June–August 2026 NSF REU with the Breakthrough Listen Initiative at UC Berkeley, I conducted radio technosignature searches using Green Bank Telescope observations. I compared turboSETI and BLISS across high- and mid-frequency-resolution products, using Voyager observations, ON/OFF comparisons, and synthetic signal injections to test signal recovery and candidate validation.",
+    summary: "I used Voyager observations and simulated signals to test radio searches for technosignatures.",
+    whyItMatters: "Radio searches can look for signs of technology across many targets and frequencies. Candidates must be checked against terrestrial interference and known astrophysical sources.",
+    challenge: "Weak signals can drift in frequency during an observation. Search pipelines need to preserve that drift while processing large volumes of data.",
+    introduction: "During my June–August 2026 NSF REU with Breakthrough Listen at UC Berkeley, I analyzed Green Bank Telescope data.",
     image: "/images/research/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_59046_81310_DIAG_VOYAGER-1_0015.rawspec.0002_waterfall.png",
     imageAlt: "Radio waterfall plot showing a Voyager 1 signal",
     status: "Summer 2026 REU",
@@ -109,8 +109,8 @@ export const researchTopics: ResearchTopic[] = [
       "Identify where automated searches confuse spacecraft signals, radio-frequency interference, and candidate technosignatures.",
     ],
     resources: [
-      { label: "Open my Voyager Colab tutorial", href: "https://colab.research.google.com/drive/1wOC0SfRIm4v8qT7pGF8FS6o_ko7tY3RO#scrollTo=midres-000", detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab" },
-      { label: "Try the Voyager mini-lab", href: "/observatory/voyager", detail: "Find the carrier and compare spectral resolution · Interactive" },
+      { label: "Open my Voyager Colab tutorial", cardLabel: "Colab tutorial", href: "https://colab.research.google.com/drive/1wOC0SfRIm4v8qT7pGF8FS6o_ko7tY3RO#scrollTo=midres-000", detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab" },
+      { label: "Try the Voyager mini-lab", cardLabel: "Voyager lab", href: "/observatory/voyager", detail: "Find the carrier and compare spectral resolution · Interactive" },
       { label: "Open the MidRes tutorial", href: "https://github.com/2xwlll/midres-tutorial", detail: "A notebook introduction to the data and workflow · GitHub" },
       { label: "View the narrowband test", href: "https://github.com/2xwlll/midres_narrow", detail: "Testing a turboSETI workflow on narrowband and MidRes data · GitHub" },
     ],
@@ -126,10 +126,10 @@ export const researchTopics: ResearchTopic[] = [
     shortTitle: "ML",
     title: "Machine Learning for Astronomy",
     eyebrow: "Scientific ML · computer vision · inference",
-    summary: "Building machine-learning tools around physical questions, with an emphasis on useful predictions rather than black-box answers.",
-    whyItMatters: "Modern astronomical observations are too large and complex to interpret by hand alone. Machine learning can make analysis scalable, but its scientific value depends on whether its outputs remain testable, interpretable, and connected to the physical question that motivated the model.",
-    challenge: "Astronomical labels are scarce, observations contain selection effects and noise, and simulations never reproduce reality perfectly. A model can perform well on a benchmark while learning shortcuts that fail on the sky, making validation and failure analysis as important as model accuracy.",
-    introduction: "Machine learning is a method running through much of my research rather than an end in itself. I use synthetic data, controlled signal injection, preprocessing pipelines, and model evaluation to ask what a system has actually learned. The goal is to scale astronomical analysis without losing sight of uncertainty, selection effects, or the physical meaning of a prediction.",
+    summary: "I test whether models trained on simulations can recover useful measurements from real astronomical observations.",
+    whyItMatters: "Machine learning can help astronomers measure shapes and signals across datasets too large to inspect by hand.",
+    challenge: "Labeled observations are scarce, and simulations can miss noise and selection effects. Models that score well on simulated data can fail on real observations.",
+    introduction: "I use examples with known properties to see which features survive preprocessing and which measurements a model can recover.",
     image: "/images/research/NGC7640_Injection.png",
     imageAlt: "Synthetic structure injected into an astronomical observation of NGC 7640",
     status: "Active research",
@@ -164,10 +164,10 @@ export const researchTopics: ResearchTopic[] = [
     shortTitle: "HWO",
     title: "Habitable Worlds Observatory",
     eyebrow: "Future direction · exoplanets · data post-processing",
-    summary: "Preparing for the post-processing challenges behind direct observations of potentially habitable worlds.",
-    whyItMatters: "Directly observing a potentially habitable planet would let astronomers separate its light from its star and study the information carried by that light. The scientific return, however, depends on extracting an extraordinarily faint signal without introducing processing artifacts that could be mistaken for a planet or atmospheric feature.",
-    challenge: "A planet can be billions of times fainter than its host star. Even after a coronagraph suppresses most starlight, residual speckles, detector effects, telescope stability, and astrophysical backgrounds remain. Post-processing must remove those signals while preserving accurate planet photometry and spectra.",
-    introduction: "This is a future research direction I plan to grow into. NASA's Habitable Worlds Observatory concept will demand exceptionally careful post-processing to separate faint planetary light from residual starlight, instrumental structure, and noise. I am interested in how physically informed computational methods can improve that separation while preserving trustworthy measurements of exoplanet signals.",
+    summary: "I’m interested in recovering faint exoplanet signals from direct images while preserving their brightness and spectra.",
+    whyItMatters: "Separating a planet’s light from its star lets astronomers study the planet’s spectrum and look for atmospheric features.",
+    challenge: "Even after a coronagraph suppresses starlight, residual speckles, detector effects, and background light can swamp the planet’s signal. Removing them can distort its measured brightness and spectrum.",
+    introduction: "For NASA’s proposed Habitable Worlds Observatory, I’m interested in testing physically informed methods for removing residual starlight.",
     image: "/images/general/research-exoplanet.jpg",
     imageAlt: "Artist's view of a distant planetary system",
     status: "Future direction",

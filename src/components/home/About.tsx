@@ -8,12 +8,11 @@ export default function About() {
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">About me</h2>
           <p className="mt-4 max-w-lg leading-7 text-slate-300">
-            I study physics at UT San Antonio, with minors in mathematics and astrophysics.
-            I work on active galactic nuclei with UTSA’s MAE Research Group and on radio
-            technosignature searches with Breakthrough Listen.
+            I study physics at UT San Antonio and minor in mathematics and astrophysics.
+            I research active galaxies with the MAE Research Group.
           </p>
           <Link href="/about" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">
-            Read more about me
+            Full bio
           </Link>
         </div>
         <ResearchTimeline />
