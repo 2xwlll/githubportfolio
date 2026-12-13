@@ -1,4 +1,4 @@
-import { kyotoPosterHref } from "@/lib/cv";
+import { breakthroughListenTalkHref, kyotoPosterHref } from "@/lib/cv";
 import { voyagerTutorial } from "@/lib/labs";
 
 export type ResearchTopic = {
@@ -14,12 +14,13 @@ export type ResearchTopic = {
   imageAlt: string;
   status: string;
   stats: { value: string; label: string }[];
+  featuredResult?: { title: string; summary: string; measurements: { value: string; label: string }[] };
   validation?: { label: string; observation: string };
   questions: string[];
   methods: string[];
   progress: string[];
   nextSteps: string[];
-  resources?: { label: string; href: string; detail: string; cardLabel?: string }[];
+  resources?: { label: string; href: string; detail: string; cardLabel?: string; featured?: boolean }[];
   contribution?: { role: string; work: string[]; evidence: string; scope: string };
 };
 
@@ -42,6 +43,14 @@ export const researchTopics: ResearchTopic[] = [
     image: "/images/research/ngc1068_prediction.png",
     imageAlt: "Model prediction for the active galaxy NGC 1068",
     status: "Active research",
+    featuredResult: {
+      title: "Tracing the cone in NGC 1068",
+      summary: "On a Hubble image, my model recovered the cone’s direction more closely than its opening angle. The errors are relative to the reference values in my Kyoto poster.",
+      measurements: [
+        { value: "3.4%", label: "Position-angle error" },
+        { value: "57.6%", label: "Opening-angle error" },
+      ],
+    },
     stats: [
       { value: "1,000", label: "synthetic validation images" },
       { value: "0.647", label: "mean intersection-over-union" },
@@ -60,8 +69,7 @@ export const researchTopics: ResearchTopic[] = [
     progress: [
       "Built a U-Net semantic-segmentation pipeline that produces pixel-level masks of diffuse ionized emission.",
       "Validated on 1,000 synthetic inputs, reaching a mean intersection-over-union of 0.647 ± 0.199, a mean position-angle error of 3.7° ± 2.7°, and a mean opening-angle error of 13.1° ± 7.1°.",
-      "Demonstrated foundational transfer to HST imaging of NGC 1068; the recovered position angle was within 3.4% of the reference value.",
-      "Identified opening-angle recovery as a key limitation: the NGC 1068 result had 57.6% error, exposing sensitivity to brightness structure and simplified synthetic training data.",
+      "The NGC 1068 test exposed sensitivity to brightness structure and simplified synthetic training data.",
       "Applying trained models to JWST NIRCam and MIRI observations to test generalization from simulated to observational data.",
       "Modeling AGN torus and polar-wind emission with FortesFit, CAT3D, CAT3D-Wind, and CLUMPY, using forward modeling and image deconvolution to interpret dust geometry.",
     ],
@@ -71,9 +79,9 @@ export const researchTopics: ResearchTopic[] = [
       "Test how robustly recovered morphology can support large, consistently analyzed AGN samples.",
     ],
     resources: [
-      { label: "Try the cone mini-lab", cardLabel: "Cone lab", href: "/observatory/cones", detail: "Mark a cone, reveal a frozen prediction, and inspect the comparison · Interactive" },
-      { label: "View research poster", cardLabel: "Poster (PDF)", href: kyotoPosterHref, detail: "Methods, validation results, and the NGC 1068 proof of concept · PDF" },
-      { label: "View the analysis code", cardLabel: "GitHub", href: "https://github.com/2xwlll/IonizationCone-Automation", detail: "Synthetic data, U-Net segmentation, and geometric measurements · GitHub" },
+      { label: "Try the cone mini-lab", cardLabel: "Cone lab", href: "/observatory/cones", detail: "Mark a cone, reveal a frozen prediction, and inspect the comparison · Interactive", featured: true },
+      { label: "View research poster", cardLabel: "Poster (PDF)", href: kyotoPosterHref, detail: "Methods, validation results, and the NGC 1068 proof of concept · PDF", featured: true },
+      { label: "View the analysis code", cardLabel: "GitHub", href: "https://github.com/2xwlll/IonizationCone-Automation", detail: "Synthetic data, U-Net segmentation, and geometric measurements · GitHub", featured: true },
     ],
   },
   {
@@ -94,6 +102,14 @@ export const researchTopics: ResearchTopic[] = [
     image: "/images/research/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_59046_81310_DIAG_VOYAGER-1_0015.rawspec.0002_waterfall.png",
     imageAlt: "Radio waterfall plot showing a Voyager 1 signal",
     status: "Summer 2026 REU",
+    featuredResult: {
+      title: "Voyager 1 at two resolutions",
+      summary: "In the same Voyager 1 scan, the fine data resolve the carrier drifting across channels. The mid-resolution data show which channel contains the carrier, with the drift unresolved.",
+      measurements: [
+        { value: "2.79 Hz", label: "Fine channel width" },
+        { value: "2.86 kHz", label: "Mid-resolution channel width" },
+      ],
+    },
     stats: [
       { value: "2", label: "frequency resolutions compared" },
       { value: "2", label: "search pipelines evaluated" },
@@ -117,8 +133,9 @@ export const researchTopics: ResearchTopic[] = [
       "Identify where automated searches confuse spacecraft signals, radio-frequency interference, and candidate technosignatures.",
     ],
     resources: [
-      { label: "Open my Voyager Colab tutorial", cardLabel: "Colab tutorial", href: voyagerTutorial, detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab" },
-      { label: "Try the Voyager mini-lab", cardLabel: "Voyager lab", href: "/observatory/voyager", detail: "Find the carrier and compare spectral resolution · Interactive" },
+      { label: "Watch REU talk", href: breakthroughListenTalkHref, detail: "My talk at the Breakthrough Listen Undergraduate Research Symposium · Video", featured: true },
+      { label: "Open my Voyager Colab tutorial", cardLabel: "Colab tutorial", href: voyagerTutorial, detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab", featured: true },
+      { label: "Try the Voyager mini-lab", cardLabel: "Voyager lab", href: "/observatory/voyager", detail: "Find the carrier and compare spectral resolution · Interactive", featured: true },
       { label: "Open the MidRes tutorial", href: "https://github.com/2xwlll/midres-tutorial", detail: "A notebook introduction to the data and workflow · GitHub" },
       { label: "View the narrowband test", href: "https://github.com/2xwlll/midres_narrow", detail: "Testing a turboSETI workflow on narrowband and MidRes data · GitHub" },
     ],
