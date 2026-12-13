@@ -3,7 +3,11 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import FrogGuide from "@/components/labs/FrogGuide";
 
-export const metadata: Metadata = { title: "After Hours Observatory | William Eric Olson", description: "Find Voyager’s radio signal and trace an ionization cone with Professor Ribbit, your frog astronomer guide." };
+export const metadata: Metadata = {
+  title: "After Hours Observatory | William Eric Olson",
+  description: "Find Voyager’s radio signal and trace an ionization cone with Professor Ribbit, your frog astronomer guide.",
+  alternates: { canonical: "/observatory" },
+};
 
 export default function ObservatoryPage() {
   return <main className="min-h-screen bg-slate-950 px-5 pb-24 pt-32 text-slate-100 sm:px-8"><Navbar /><div className="mx-auto max-w-5xl">

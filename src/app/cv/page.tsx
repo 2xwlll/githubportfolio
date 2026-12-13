@@ -5,6 +5,7 @@ import Contact from "@/components/home/Contact";
 import { affiliations, cvPdf, cvUpdated, honors, outreach, presentations, programs } from "@/lib/cv";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cv" },
   title: "Curriculum Vitae | William Eric Olson",
   description: "Education, research, presentations, honors, outreach, and technical training. Updated November 2026.",
 };

@@ -4,7 +4,11 @@ import Navbar from "@/components/Navbar";
 import LabAsciiArt from "@/components/labs/LabAsciiArt";
 import ConeLab from "@/components/labs/ConeLab";
 
-export const metadata: Metadata = { title: "Find the Cone | William Eric Olson", description: "Trace NGC 1068’s ionization cone, then compare your region with a U-Net prediction and published 3D geometry projected onto the HST image." };
+export const metadata: Metadata = {
+  title: "Find the Cone | William Eric Olson",
+  description: "Trace NGC 1068’s ionization cone, then compare your region with a U-Net prediction and published 3D geometry projected onto the HST image.",
+  alternates: { canonical: "/observatory/cones" },
+};
 
 export default function ConeLabPage() {
   return <main className="min-h-screen bg-slate-950 px-5 pb-24 pt-32 text-slate-100 sm:px-8"><Navbar /><div className="mx-auto max-w-6xl"><Link href="/observatory" className="text-sm font-bold text-cyan-200">Back to the observatory</Link>

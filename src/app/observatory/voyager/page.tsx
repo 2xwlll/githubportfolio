@@ -4,7 +4,11 @@ import Navbar from "@/components/Navbar";
 import LabAsciiArt from "@/components/labs/LabAsciiArt";
 import VoyagerLab from "@/components/labs/VoyagerLab";
 
-export const metadata: Metadata = { title: "Find Voyager | William Eric Olson", description: "A guided radio astronomy mini-lab comparing fine and mid-resolution Breakthrough Listen observations of Voyager 1." };
+export const metadata: Metadata = {
+  title: "Find Voyager | William Eric Olson",
+  description: "A guided radio astronomy mini-lab comparing fine and mid-resolution Breakthrough Listen observations of Voyager 1.",
+  alternates: { canonical: "/observatory/voyager" },
+};
 
 export default function VoyagerLabPage() {
   return <main className="min-h-screen bg-slate-950 px-5 pb-24 pt-32 text-slate-100 sm:px-8"><Navbar /><div className="mx-auto max-w-6xl"><Link href="/observatory" className="text-sm font-bold text-cyan-200">Back to the observatory</Link>

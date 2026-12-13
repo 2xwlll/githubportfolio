@@ -5,6 +5,7 @@ import Contact from "@/components/home/Contact";
 import { outreach } from "@/lib/cv";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/outreach" },
   title: "Outreach & Mentoring | William Eric Olson",
   description: "William Olson’s invited speaking, STEM outreach at James Madison High School, and volunteer track and field coaching.",
 };

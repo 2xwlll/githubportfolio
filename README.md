@@ -1,6 +1,6 @@
 # William Olson Portfolio
 
-Personal research portfolio website.
+Personal research portfolio website. [Visit William Olson’s portfolio](https://williamolson.vercel.app/).
 
 ## About
 
@@ -39,7 +39,11 @@ npm run dev
 
 ## Production domain
 
-Social previews and the sitemap use Vercel’s production domain when system environment variables are enabled. Set `SITE_URL` to the full public URL to override it.
+Canonical URLs, social previews, and the sitemap use Vercel’s production domain when system environment variables are enabled. Set `SITE_URL` to the full public URL to override it.
+
+## Search Console
+
+Add `https://williamolson.vercel.app/` as a URL-prefix property in [Google Search Console](https://search.google.com/search-console). Next.js serves the verification file in `public/` at the site root. Once the file is live, click **Verify** in Search Console, submit `sitemap.xml`, and use URL Inspection to request indexing of the homepage. Keep the file in `public/` so Google can recheck ownership.
 
 ## Updating track and field marks
 

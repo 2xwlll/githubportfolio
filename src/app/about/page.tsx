@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Contact from "@/components/home/Contact";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About | William Eric Olson",
   description: "William Olson's path through physics, astrophysics research, machine learning, sprinting, and coaching.",
 };

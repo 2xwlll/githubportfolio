@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import HobbyStickers from "@/components/HobbyStickers";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hobbies" },
   title: "Hobbies | William Eric Olson",
   description: "Games, Yu-Gi-Oh decks, Minecraft, and side projects outside astrophysics.",
 };

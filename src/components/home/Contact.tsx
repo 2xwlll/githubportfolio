@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { researchAdvisor } from "@/lib/cv";
+import { profileLinks } from "@/lib/site";
 
 const contactLinks = [
   { label: "Handshake", mark: "H", href: "https://utsa.joinhandshake.com/profiles/57978752" },
   { label: "X", mark: "𝕏", href: "https://x.com/2xwllll" },
-  { label: "LinkedIn", mark: "in", href: "https://www.linkedin.com/in/william-olson-a6a69232b/" },
-  { label: "GitHub", mark: "GH", href: "https://github.com/2xwlll" },
+  { label: "LinkedIn", mark: "in", href: profileLinks.linkedin },
+  { label: "GitHub", mark: "GH", href: profileLinks.github },
   { label: "Email", mark: "@", href: "mailto:will.eric.olson@gmail.com" },
 ];
 

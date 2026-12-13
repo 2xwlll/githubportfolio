@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+
+export const metadata: Metadata = {
+  title: "Attitude | William Eric Olson",
+  description: "William Olson’s approach to learning from research setbacks, documenting uncertainty, and mentoring others.",
+  alternates: { canonical: "/attitude" },
+};
 
 export default function AttitudePage() {
   return (

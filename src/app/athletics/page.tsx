@@ -4,6 +4,7 @@ import InteractiveTrack from "@/components/athletics/InteractiveTrack";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/athletics" },
   title: "Athletics | William Eric Olson",
   description: "Explore William Olson’s sprint times, long jump and triple jump marks on an interactive track, alongside his training and volunteer coaching.",
 };

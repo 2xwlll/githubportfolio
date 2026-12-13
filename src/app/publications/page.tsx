@@ -4,7 +4,11 @@ import Contact from "@/components/home/Contact";
 import { breakthroughListenTalkHref, presentations } from "@/lib/cv";
 import { voyagerTutorial } from "@/lib/labs";
 
-export const metadata: Metadata = { title: "Research Outputs | William Eric Olson", description: "Posters, software, tutorials, and research materials by William Eric Olson." };
+export const metadata: Metadata = {
+  title: "Research Outputs | William Eric Olson",
+  description: "Posters, talks, software, and research tutorials by William Eric Olson.",
+  alternates: { canonical: "/publications" },
+};
 
 const outputs: { type: string; date: string; title: string; detail: string; href?: string; action?: string }[] = [
   { type: "Recorded talk", date: "August 2026", title: "One Person’s Trash Is Another Person’s Treasure: RFI Detection for Technosignature Searches", detail: "William Olson · Breakthrough Listen Undergraduate Research Symposium.", href: breakthroughListenTalkHref, action: "Watch talk" },

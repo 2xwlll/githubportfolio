@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
-import { siteOrigin } from "@/lib/site";
+import { siteName, siteOrigin } from "@/lib/site";
 import "./globals.css";
+
+const title = `${siteName} | Astrophysics & AI Research`;
+const description = "William Eric Olson is an undergraduate researcher at UT San Antonio studying active galactic nuclei, machine learning for astronomy, and radio technosignatures.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: "William Eric Olson | Astrophysics & AI Research",
-  description:
-    "William Eric Olson is a UTSA physics student researching AGN ionization cones, machine-learning methods for astronomical imaging, and radio technosignatures. Explore research, software, STEM outreach, and mentoring.",
+  title,
+  description,
   openGraph: {
-    title: "William Eric Olson | Astrophysics & AI Research",
-    description: "AGN ionization cones, astronomical machine learning, and radio technosignature research at UTSA and Breakthrough Listen.",
+    title,
+    description,
+    siteName,
     type: "website",
   },
   twitter: { card: "summary_large_image" },

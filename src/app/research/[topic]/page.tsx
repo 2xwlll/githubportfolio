@@ -15,7 +15,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getResearchTopic((await params).topic);
-  return item ? { title: `${item.shortTitle} Research | William Eric Olson`, description: item.summary } : {};
+  if (!item) return {};
+
+  return {
+    title: `${item.title} | William Eric Olson`,
+    description: item.summary,
+    alternates: { canonical: `/research/${item.slug}` },
+  };
 }
 
 export default async function ResearchTopicPage({ params }: Props) {
