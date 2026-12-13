@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Contact from "@/components/home/Contact";
-import { presentations } from "@/lib/cv";
+import { breakthroughListenTalkHref, presentations } from "@/lib/cv";
+import { voyagerTutorial } from "@/lib/labs";
 
 export const metadata: Metadata = { title: "Research Outputs | William Eric Olson", description: "Posters, software, tutorials, and research materials by William Eric Olson." };
 
 const outputs: { type: string; date: string; title: string; detail: string; href?: string; action?: string }[] = [
+  { type: "Recorded talk", date: "August 2026", title: "One Person’s Trash Is Another Person’s Treasure: RFI Detection for Technosignature Searches", detail: "William Olson · Breakthrough Listen Undergraduate Research Symposium.", href: breakthroughListenTalkHref, action: "Watch talk" },
   ...presentations.map((item) => ({
     type: item.type,
     date: item.date,
@@ -16,7 +18,7 @@ const outputs: { type: string; date: string; title: string; detail: string; href
   })),
   { type: "Analysis · Radio astronomy", date: "2026", title: "Radio Signal Detection with NoiseChisel", detail: "Converted radio time–frequency data to FITS images for candidate detection, using robust row-based normalization and preprocessing to reduce instrumental artifacts.", href: "/research/seti", action: "Read workflow" },
   { type: "Software · Python", date: "Active", title: "Ionization Cone Automation Pipeline", detail: "Synthetic AGN imaging, augmentation, U-Net training, inference, evaluation, and geometric measurements.", href: "https://github.com/2xwlll/IonizationCone-Automation", action: "View repository" },
-  { type: "Tutorial · Google Colab", date: "2026", title: "Voyager Mid-Resolution Tutorial", detail: "A hands-on walkthrough of native mid-resolution Voyager observations, preprocessing, candidate searches, and ON/OFF comparisons.", href: "https://colab.research.google.com/drive/1wOC0SfRIm4v8qT7pGF8FS6o_ko7tY3RO#scrollTo=midres-000", action: "Open in Colab" },
+  { type: "Tutorial · Google Colab", date: "Summer 2026", title: "Voyager Mid-Resolution Tutorial", detail: "From my Breakthrough Listen REU. Work through native mid-resolution Voyager data, preprocessing, candidate searches, and ON/OFF comparisons.", href: voyagerTutorial, action: "Open in Colab" },
   { type: "Tutorial · Notebook", date: "Summer 2026", title: "SETI MidRes Tutorial", detail: "A documented introduction to loading, visualizing, and analyzing mid-resolution technosignature data.", href: "https://github.com/2xwlll/midres-tutorial", action: "Open tutorial" },
   { type: "Analysis · Notebook", date: "Summer 2026", title: "MidRes Narrowband Search", detail: "A test of turboSETI across narrowband observations and MidRes products using known spacecraft signals.", href: "https://github.com/2xwlll/midres_narrow", action: "View analysis" },
   { type: "Software · Data analysis", date: "2026", title: "Honors College Event Analyzer", detail: "Statistical analysis of attendance, SPICES categories, and keyword relationships in Honors College events.", href: "https://github.com/2xwlll/SPICESsense", action: "View repository" },

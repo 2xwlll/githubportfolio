@@ -1,3 +1,6 @@
+import { kyotoPosterHref } from "@/lib/cv";
+import { voyagerTutorial } from "@/lib/labs";
+
 export type ResearchTopic = {
   slug: string;
   shortTitle: string;
@@ -11,6 +14,7 @@ export type ResearchTopic = {
   imageAlt: string;
   status: string;
   stats: { value: string; label: string }[];
+  validation?: { label: string; observation: string };
   questions: string[];
   methods: string[];
   progress: string[];
@@ -43,6 +47,10 @@ export const researchTopics: ResearchTopic[] = [
       { value: "0.647", label: "mean intersection-over-union" },
       { value: "3.7°", label: "mean position-angle error" },
     ],
+    validation: {
+      label: "Synthetic validation",
+      observation: "On a Hubble image of NGC 1068, the model recovered the cone’s direction more closely than its opening angle.",
+    },
     questions: [
       "How reliably can ionization cones be identified across large, heterogeneous samples?",
       "What can cone geometry reveal about obscuration and the orientation of an AGN?",
@@ -64,7 +72,7 @@ export const researchTopics: ResearchTopic[] = [
     ],
     resources: [
       { label: "Try the cone mini-lab", cardLabel: "Cone lab", href: "/observatory/cones", detail: "Mark a cone, reveal a frozen prediction, and inspect the comparison · Interactive" },
-      { label: "View research poster", cardLabel: "Poster (PDF)", href: "/presentations/20260508_A%20Physically%20Motivated%20Machine%20Learning%20Framework%20for%20Systematic%20Identification%20of%20AGN%20Ionization%20Cones_olsonwilliam_21.pdf", detail: "Methods, validation results, and the NGC 1068 proof of concept · PDF" },
+      { label: "View research poster", cardLabel: "Poster (PDF)", href: kyotoPosterHref, detail: "Methods, validation results, and the NGC 1068 proof of concept · PDF" },
       { label: "View the analysis code", cardLabel: "GitHub", href: "https://github.com/2xwlll/IonizationCone-Automation", detail: "Synthetic data, U-Net segmentation, and geometric measurements · GitHub" },
     ],
   },
@@ -109,7 +117,7 @@ export const researchTopics: ResearchTopic[] = [
       "Identify where automated searches confuse spacecraft signals, radio-frequency interference, and candidate technosignatures.",
     ],
     resources: [
-      { label: "Open my Voyager Colab tutorial", cardLabel: "Colab tutorial", href: "https://colab.research.google.com/drive/1wOC0SfRIm4v8qT7pGF8FS6o_ko7tY3RO#scrollTo=midres-000", detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab" },
+      { label: "Open my Voyager Colab tutorial", cardLabel: "Colab tutorial", href: voyagerTutorial, detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab" },
       { label: "Try the Voyager mini-lab", cardLabel: "Voyager lab", href: "/observatory/voyager", detail: "Find the carrier and compare spectral resolution · Interactive" },
       { label: "Open the MidRes tutorial", href: "https://github.com/2xwlll/midres-tutorial", detail: "A notebook introduction to the data and workflow · GitHub" },
       { label: "View the narrowband test", href: "https://github.com/2xwlll/midres_narrow", detail: "Testing a turboSETI workflow on narrowband and MidRes data · GitHub" },

@@ -8,8 +8,8 @@ const links = [
   ["About", "/#about", "about"],
   ["Research", "/#research", "research"],
   ["Projects", "/#projects", "projects"],
-  ["Philosophy", "/#philosophy", "philosophy"],
   ["CV", "/#cv", "cv"],
+  ["Beyond the lab", "/#philosophy", "philosophy"],
   ["Outreach", "/outreach", "outreach"],
   ["Contact", "/#contact", "contact"],
 ] as const;
@@ -18,8 +18,8 @@ const scrollSections = [
   ["about", "about"],
   ["research", "research"],
   ["projects", "projects"],
-  ["philosophy", "philosophy"],
   ["cv", "cv"],
+  ["philosophy", "philosophy"],
   ["outreach", "outreach"],
   ["contact", "contact"],
 ] as const;

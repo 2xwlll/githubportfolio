@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/home/About";
-import Philosophy from "@/components/home/Philosophy";
+import BeyondTheLab from "@/components/home/BeyondTheLab";
 import ResearchShowcase from "@/components/home/ResearchShowcase";
 import Projects from "@/components/home/Projects";
 import Outreach from "@/components/home/Outreach";
@@ -16,8 +16,8 @@ export default function Home() {
       <About />
       <ResearchShowcase showNotebookLink />
       <Projects />
-      <Philosophy />
       <CV />
+      <BeyondTheLab />
       <Outreach />
       <Contact />
     </main>

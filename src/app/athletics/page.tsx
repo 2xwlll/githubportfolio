@@ -25,7 +25,7 @@ export default function AthleticsPage() {
         </div>
         <InteractiveTrack />
         <section className="mt-14 rounded-3xl border border-cyan-300/20 bg-cyan-300/[.06] p-7 sm:p-9"><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Where athletics meets building</p><h2 className="mt-3 text-2xl font-extrabold text-white">Speed Food</h2><p className="mt-4 leading-7 text-slate-300">I started building a food-tracking and recipe tool specifically for sprinters. It is an early experiment in making the everyday logistics around training easier to manage.</p><a href="https://github.com/2xwlll/Speed_Food_App" target="_blank" rel="noreferrer" className="mt-5 inline-flex text-sm font-bold text-cyan-200">See the work in progress ↗</a></section>
-        <Link href="/#philosophy" className="mt-10 inline-flex text-sm font-bold text-cyan-200">← Back to philosophy</Link>
+        <Link href="/#philosophy" className="mt-10 inline-flex text-sm font-bold text-cyan-200">← Beyond the lab</Link>
       </article>
     </main>
   );

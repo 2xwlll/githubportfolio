@@ -1,6 +1,9 @@
 // Content from the November 2026 CV in public/pdfs.
 export const cvPdf = "/pdfs/2026_OlsonWilliam_CV_5.pdf";
 export const cvUpdated = "November 2026";
+export const researchAdvisor = { name: "Chris Packham", href: "https://chrispackham.myportfolio.com/" };
+export const kyotoPosterHref = "/presentations/20260508_A%20Physically%20Motivated%20Machine%20Learning%20Framework%20for%20Systematic%20Identification%20of%20AGN%20Ionization%20Cones_olsonwilliam_21.pdf";
+export const breakthroughListenTalkHref = "https://www.youtube.com/watch?v=V61gAQs0OWY&t=6968s";
 
 export const outreach = [
   {
@@ -30,7 +33,7 @@ export const presentations = [
     type: "Poster · International",
     title: "A Physically Motivated Machine Learning Framework for Systematic Identification of AGN Ionization Cones",
     authors: "Olson, W., Schneider, J., Zhang, L., Packham, C.",
-    href: "/presentations/20260508_A%20Physically%20Motivated%20Machine%20Learning%20Framework%20for%20Systematic%20Identification%20of%20AGN%20Ionization%20Cones_olsonwilliam_21.pdf",
+    href: kyotoPosterHref,
   },
   {
     date: "April 2026",

@@ -1,29 +1,29 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Philosophy() {
+export default function BeyondTheLab() {
   const pillars = [
     {
       title: "Body",
       subtitle: "Sprinting and coaching",
-      text: "Analyze, adjust, repeat—the same discipline guides my training and research.",
-      link: "Athletics",
+      text: "I train for the 100 and 200 metres and volunteer as a track and field coach, helping student athletes develop their sprint technique.",
+      link: "Track and coaching",
       href: "/athletics",
       image: "/images/athletics/bolt-svgrepo-com.svg",
     },
     {
       title: "Mind",
-      subtitle: "Questions and experiments",
-      text: "Learn the system, change one variable, and see what happens.",
-      link: "Hobbies",
+      subtitle: "Strategy games and side projects",
+      text: "I build Yu-Gi-Oh decks and work on Speed Food, a food-tracking and recipe tool for sprinters.",
+      link: "Games and side projects",
       href: "/hobbies",
       image: "/images/hobbies/card-game-svgrepo-com.svg",
     },
     {
       title: "Character",
-      subtitle: "Work, evidence, and people",
-      text: "State what I know, admit what I do not, and stay useful while we find the answer.",
-      link: "Attitude",
+      subtitle: "Learning from setbacks",
+      text: "When a race or an experiment falls short, I pick one measurable change and test it on the next attempt.",
+      link: "How I handle setbacks",
       href: "/attitude",
       image: "/images/attitude/attitude-negative-perspective-svgrepo-com.svg",
     },
@@ -36,8 +36,7 @@ export default function Philosophy() {
     >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_88%_18%,rgba(34,211,238,.13),transparent_28%)]" />
       <div className="mx-auto max-w-7xl">
-        <h2 className="mb-2 text-xl font-bold text-white">Philosophy</h2>
-        <p className="mb-6 text-sm text-slate-300">How I approach my work</p>
+        <h2 className="mb-6 text-xl font-bold text-white">Beyond the lab</h2>
 
         <div className="grid gap-5 md:grid-cols-3">
         {pillars.map((pillar) => (
@@ -66,7 +65,7 @@ export default function Philosophy() {
               href={pillar.href}
               className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-cyan-200 transition hover:gap-3"
             >
-              Explore {pillar.link} <span aria-hidden="true">→</span>
+              {pillar.link} <span aria-hidden="true">→</span>
             </Link>
           </div>
         ))}

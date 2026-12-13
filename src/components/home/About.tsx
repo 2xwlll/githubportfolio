@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { researchAdvisor } from "@/lib/cv";
 import ResearchTimeline from "./ResearchTimeline";
 
 export default function About() {
@@ -9,7 +10,8 @@ export default function About() {
           <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">About me</h2>
           <p className="mt-4 max-w-lg leading-7 text-slate-300">
             I study physics at UT San Antonio and minor in mathematics and astrophysics.
-            I research active galaxies with the MAE Research Group.
+            I research active galaxies in the MAE Research Group with my advisor, <a href={researchAdvisor.href} className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">Dr. {researchAdvisor.name}</a>.
+            I plan to test my ionization cone model on more galaxies from the GATOS sample.
           </p>
           <Link href="/about" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">
             Full bio

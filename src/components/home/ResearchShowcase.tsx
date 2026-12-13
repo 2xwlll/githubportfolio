@@ -35,8 +35,12 @@ export default function ResearchShowcase({ showNotebookLink = false }: { showNot
                       <span aria-hidden="true" className="text-xl font-bold text-cyan-200">→</span>
                     </div>
                     <p className="mt-3 max-w-prose leading-7 text-slate-300">{item.summary}</p>
-                    <div className="mt-7 grid grid-cols-3 gap-2">
-                      {item.stats.map((stat) => <div key={stat.label} className="rounded-xl border border-white/10 bg-slate-950/65 p-3 sm:p-4"><p className="text-lg font-black text-cyan-200 sm:text-xl">{stat.value}</p><p className="mt-1 text-[11px] leading-4 text-slate-400 sm:text-xs">{stat.label}</p></div>)}
+                    <div className="mt-7">
+                      {item.validation && <p className="mb-2 text-xs font-semibold text-slate-300">{item.validation.label}</p>}
+                      <div className="grid grid-cols-3 gap-2">
+                        {item.stats.map((stat) => <div key={stat.label} className="rounded-xl border border-white/10 bg-slate-950/65 p-3 sm:p-4"><p className="text-lg font-black text-cyan-200 sm:text-xl">{stat.value}</p><p className="mt-1 text-[11px] leading-4 text-slate-400 sm:text-xs">{stat.label}</p></div>)}
+                      </div>
+                      {item.validation && <p className="mt-3 text-sm leading-6 text-slate-300">{item.validation.observation}</p>}
                     </div>
                   </div>
                 </Link>

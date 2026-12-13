@@ -37,6 +37,9 @@ npm install
 
 npm run dev
 
+## Production domain
+
+Social previews and the sitemap use Vercel’s production domain when system environment variables are enabled. Set `SITE_URL` to the full public URL to override it.
 
 ## Updating track and field marks
 

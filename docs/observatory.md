@@ -1,6 +1,6 @@
 # After-hours observatory
 
-The public entry point is `/observatory`, linked by Professor Ribbit’s small **Come learn!** invitation beside the homepage’s selected projects and **After hours** in the footer. The hero remains focused on the scientific introduction. The interactive pages are `/observatory/cones` and `/observatory/voyager`. Professor Ribbit is an original SVG character in `public/images/observatory/`. His animation uses only transforms/opacity and becomes static with reduced motion; the link disables route prefetch.
+The public entry point is `/observatory`, linked by Professor Ribbit’s small **Explore the observatory** invitation beside the homepage’s selected projects and **After hours** in the footer. The hero remains focused on the scientific introduction. The interactive pages are `/observatory/cones` and `/observatory/voyager`. Professor Ribbit is an original SVG character in `public/images/observatory/`. His animation uses only transforms/opacity and becomes static with reduced motion; the link disables route prefetch.
 
 The homepage does not import the lab clients or their data. Each client fetches its prepared example only after its own page opens. No live model service, user upload, account, or external API key is required.
 
@@ -73,3 +73,16 @@ The default fine width is 16,384 channels with `--fine-carrier-fraction .35`. `-
 Keep each input paired with its model output and preserve the same display transform for both. Export actual model outputs, not hand-drawn substitutes. Record any threshold, preprocessing, band, sample selection, or checkpoint change. Retain the distinction between observation, synthetic training target, classical extraction, and model prediction.
 
 Run `npm run check` after changes. Check painting, geometry sliders, reset/reveal, both resolution modes, mobile tap/keyboard access, data downloads, and the absence of lab-data requests on the homepage.
+
+## Cone results gallery template
+
+Use one card per galaxy. Show the input image and the predicted cone overlay at the same crop, orientation, and display scale. Under the panels, identify the telescope, instrument and filter, then give the model checkpoint, mask threshold, and recovered angles. Specify the position-angle convention and whether the opening angle is full or half and projected or intrinsic.
+
+Summarize the measurements in a compact sample table.
+
+| Galaxy | Data source and filter | Position angle (°) | Opening angle (°) | Outcome or limitation |
+| --- | --- | --- | --- | --- |
+
+Include ambiguous targets and failed fits. Where no angle is defensible, use an em dash and explain the reason in the outcome column. Add a short sample-level note about recurring failure modes and differences in coverage across instruments. Link a gallery card to the Cone Lab when it has a matching interactive export. Pick a representative real-data figure for the homepage once the sample is ready.
+
+The Kyoto poster’s NGC 1068 measurements belong with the historical poster figure. The current lab export uses a different recorded inference run.

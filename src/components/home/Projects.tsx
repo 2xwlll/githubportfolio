@@ -40,7 +40,7 @@ export default function Projects() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-12 grid gap-8 lg:grid-cols-[1fr_.65fr] lg:items-end">
             <div className="relative">
-              <Image src="/images/gifs/git_sticker.gif" alt="" width={64} height={64} unoptimized className="mb-5 h-14 w-14 object-contain opacity-80" />
+              <Image src="/images/gifs/git_sticker.gif" alt="" width={64} height={64} unoptimized className="mb-5 h-14 w-14 object-contain opacity-80 motion-reduce:invisible" />
               <div className="absolute right-0 top-0">
                 <ObservatoryInvitation />
               </div>
@@ -60,7 +60,7 @@ export default function Projects() {
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-[.16em]"><span className="text-cyan-300">{project.tag}</span><span className="text-slate-500">{project.language}</span></div>
                   <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-white">{project.title}</h3>
                   <p className="mt-4 leading-7 text-slate-400">{project.text}</p>
-                  <p className="mt-5 border-l border-cyan-300/50 pl-4 text-sm leading-6 text-slate-300"><span className="font-bold text-cyan-300">November 2026</span><br />{project.update}</p>
+                  <p className="mt-5 border-l border-cyan-300/50 pl-4 text-sm leading-6 text-slate-300">{project.update}</p>
                   <span className="mt-6 inline-block text-sm font-bold text-cyan-200">{project.href.startsWith("http") ? "View repository ↗" : "Read about the workflow →"}</span>
                 </div>
               </a>

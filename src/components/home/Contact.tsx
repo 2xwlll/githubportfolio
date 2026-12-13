@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { researchAdvisor } from "@/lib/cv";
 
 const contactLinks = [
   { label: "Handshake", mark: "H", href: "https://utsa.joinhandshake.com/profiles/57978752" },
@@ -18,7 +19,7 @@ export default function Contact() {
           <p>© {new Date().getFullYear()} William Eric Olson</p>
           <p className="mt-1">Selected design and content inspiration: <a href="https://www.ysting.space/" target="_blank" rel="noreferrer" className="text-slate-400 underline decoration-slate-700 underline-offset-4 transition hover:text-cyan-200">Y. S. Ting ↗</a></p>
           <p className="mt-1">
-            <a href="https://chrispackham.myportfolio.com/" target="_blank" rel="noreferrer" className="text-slate-400 underline decoration-slate-700 underline-offset-4 transition hover:text-cyan-200">Chris Packham, my research advisor ↗</a>
+            <a href={researchAdvisor.href} target="_blank" rel="noreferrer" className="text-slate-400 underline decoration-slate-700 underline-offset-4 transition hover:text-cyan-200">{researchAdvisor.name}, my research advisor ↗</a>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">

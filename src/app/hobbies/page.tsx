@@ -64,7 +64,7 @@ export default function HobbiesPage() {
           </figure>
         </section>
 
-        <Link href="/#philosophy" className="mt-12 inline-flex text-sm font-bold text-cyan-200">← Back to philosophy</Link>
+        <Link href="/#philosophy" className="mt-12 inline-flex text-sm font-bold text-cyan-200">← Beyond the lab</Link>
       </article>
     </main>
   );
