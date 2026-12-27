@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Projects from "@/components/home/Projects";
 import Contact from "@/components/home/Contact";
 import AsciiBlackHole from "@/components/labs/AsciiBlackHole";
+import ProjectFrogLink from "@/components/labs/ProjectFrogLink";
 
 export const metadata: Metadata = {
   title: "Projects | William Eric Olson",
@@ -33,6 +34,7 @@ export default function ProjectsPage() {
         </header>
         <AsciiAccent divider subject="code" className="mb-8" />
         <Projects />
+        <ProjectFrogLink />
       </div>
       <Contact />
     </main>

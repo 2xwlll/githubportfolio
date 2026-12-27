@@ -6,6 +6,7 @@ import { majorProjects, researchTopics } from "@/lib/research";
 import AsciiBlackHole from "@/components/labs/AsciiBlackHole";
 import ResearchNotebook from "@/components/home/ResearchNotebook";
 import Contact from "@/components/home/Contact";
+import ProjectFrogLink from "@/components/labs/ProjectFrogLink";
 
 export const metadata: Metadata = {
   title: "Astrophysics Research | William Eric Olson",
@@ -62,6 +63,7 @@ export default function ResearchPage() {
             <p className="mt-2 text-lg font-bold text-cyan-200 group-hover:text-white">{future.title} →</p>
           </Link>}
         </div>
+        <ProjectFrogLink />
       </div>
       <ResearchNotebook />
       <Contact />
