@@ -24,7 +24,7 @@ export default function ResearchPage() {
         <header className="flex items-center justify-between gap-4">
           <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl">Research</h1>
           <Link href="/observatory/ascii" aria-label="Explore the interactive ASCII black hole" prefetch={false}
-            className="w-28 shrink-0 rounded-xl sm:w-44">
+            className="w-32 shrink-0 rounded-xl sm:w-52">
             <AsciiBlackHole compact />
           </Link>
         </header>

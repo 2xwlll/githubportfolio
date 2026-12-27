@@ -15,7 +15,7 @@ export default function MonsterGallery() {
   const src = `/images/ascii/${monster.art}.webp`;
 
   return (
-    <section aria-labelledby="monster-heading" className="grid items-center gap-6 border-t border-white/10 py-10 sm:grid-cols-[1fr_1.4fr]">
+    <section aria-labelledby="monster-heading" className="grid items-center gap-6 border-t border-white/10 py-10 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.85fr)]">
       <div>
         <h2 id="monster-heading" className="text-2xl font-extrabold text-white">Monsters in ASCII</h2>
         <div className="mt-5 flex flex-wrap gap-2 sm:flex-col sm:items-start" role="group" aria-label="Choose a monster">
@@ -32,8 +32,8 @@ export default function MonsterGallery() {
         {monster.artist && <p className="mt-1 text-xs text-slate-400">Original artwork by {monster.artist}</p>}
       </div>
       <a href={src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl border border-violet-200/20">
-        <Image src={src} alt={`${monster.name} rendered in colored ASCII characters`} width={1728} height={1722}
-          sizes="(min-width: 900px) 510px, (min-width: 640px) 55vw, 90vw"
+        <Image src={src} alt={`${monster.name} rendered in colored ASCII characters`} width={2048} height={2044}
+          sizes="(min-width: 900px) 555px, (min-width: 640px) 60vw, 90vw"
           className="w-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105" />
       </a>
     </section>

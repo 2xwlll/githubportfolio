@@ -63,7 +63,7 @@ export default function ResearchShowcase() {
         <div className="mb-8 grid grid-cols-[1fr_auto] items-center gap-x-3 sm:gap-x-6">
           <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-5xl">Major projects</h2>
           <Link href="/observatory/ascii" aria-label="Explore the interactive ASCII black hole" prefetch={false}
-            className="w-24 shrink-0 rounded-xl opacity-90 transition hover:opacity-100 sm:row-span-2 sm:w-44">
+            className="w-28 shrink-0 rounded-xl transition hover:brightness-125 sm:row-span-2 sm:w-52">
             <AsciiBlackHole compact />
           </Link>
           <div className="col-span-2 flex flex-wrap items-center gap-x-5 text-sm font-bold sm:col-span-1 sm:mt-3">

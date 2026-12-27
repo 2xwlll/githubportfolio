@@ -33,7 +33,9 @@ function sample(image: HTMLImageElement, columns: number, portrait: boolean) {
     for (let column = 0; column < columns; column++) {
       const offset = (row * columns + column) * 4;
       const brightness = (pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722) / 255;
-      const intensity = Math.sqrt(portrait ? Math.max(0, 1 - brightness / 0.82) : brightness);
+      const intensity = portrait
+        ? Math.sqrt(Math.max(0, 1 - brightness / 0.86))
+        : Math.sqrt(brightness);
       line += ramp[Math.round(intensity * (ramp.length - 1))];
     }
     return line;
@@ -43,7 +45,7 @@ function sample(image: HTMLImageElement, columns: number, portrait: boolean) {
 function draw(context: CanvasRenderingContext2D, lines: string[], palette: Palette, pointer: Point | null) {
   const { width, height } = context.canvas;
   context.clearRect(0, 0, width, height);
-  context.font = "bold 16px monospace";
+  context.font = "bold 17px monospace";
   context.textAlign = "center";
   context.textBaseline = "middle";
   const radius = width * 0.14;
@@ -67,7 +69,7 @@ function draw(context: CanvasRenderingContext2D, lines: string[], palette: Palet
 export default function AsciiBlackHole({ compact = false, portrait = false }: { compact?: boolean; portrait?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [image, setImage] = useState<HTMLImageElement | null>(null);
-  const [columns, setColumns] = useState(portrait ? 72 : compact ? 48 : 120);
+  const [columns, setColumns] = useState(portrait ? 80 : compact ? 62 : 120);
   const [palette, setPalette] = useState<Palette>(portrait ? "Ice" : "Ember");
   const [pointer, setPointer] = useState<Point | null>(null);
   const [message, setMessage] = useState("");

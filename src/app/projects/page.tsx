@@ -27,7 +27,7 @@ export default function ProjectsPage() {
               <a href="#side-projects" className="py-2 hover:text-white">Side projects &amp; tools</a>
             </nav>
           </div>
-          <div className="w-32 shrink-0 sm:w-52" role="img" aria-label="ASCII portrait of William Olson">
+          <div className="w-36 shrink-0 sm:w-56" role="img" aria-label="ASCII portrait of William Olson">
             <AsciiBlackHole compact portrait />
           </div>
         </header>

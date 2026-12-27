@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AsciiAccent from "@/components/AsciiAccent";
+import Image from "next/image";
 
 export default function BeyondTheLab() {
   const pillars = [
@@ -9,7 +9,7 @@ export default function BeyondTheLab() {
       text: "I train for the 100 and 200 metres and volunteer as a track and field coach, helping student athletes develop their sprint technique.",
       link: "Track and coaching",
       href: "/athletics",
-      art: "runner" as const,
+      image: "/images/athletics/bolt-svgrepo-com.svg",
     },
     {
       title: "Mind",
@@ -17,7 +17,7 @@ export default function BeyondTheLab() {
       text: "I build Yu-Gi-Oh decks and work on Speed Food, a food-tracking and recipe tool for sprinters.",
       link: "Games and side projects",
       href: "/hobbies",
-      art: "cards" as const,
+      image: "/images/hobbies/card-game-svgrepo-com.svg",
     },
     {
       title: "Character",
@@ -25,7 +25,7 @@ export default function BeyondTheLab() {
       text: "When a race or an experiment falls short, I pick one measurable change and test it on the next attempt.",
       link: "How I handle setbacks",
       href: "/attitude",
-      art: "mountain" as const,
+      image: "/images/attitude/attitude-negative-perspective-svgrepo-com.svg",
     },
   ];
 
@@ -42,13 +42,15 @@ export default function BeyondTheLab() {
         {pillars.map((pillar) => (
           <div
             key={pillar.title}
-            className="motion-card rounded-3xl border border-white/10 bg-slate-900/70 p-6 lg:p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-300"
+            className="motion-card rounded-3xl border border-white/10 bg-slate-900/70 p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-300"
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-start justify-between gap-5">
               <h3 className="text-2xl font-extrabold tracking-tight text-white">
                 {pillar.title}
               </h3>
-              <AsciiAccent subject={pillar.art} className="shrink-0" />
+              <span className="floating-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10">
+                <Image src={pillar.image} alt="" width={24} height={24} className="h-6 w-6 opacity-85 invert" />
+              </span>
             </div>
 
             <p className="mt-2 text-cyan-400 font-medium">

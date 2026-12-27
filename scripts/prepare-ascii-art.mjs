@@ -6,7 +6,7 @@ const [input, output] = process.argv.slice(2);
 if (!input || !output) throw new Error("Provide an input image and a WebP output path.");
 
 const ramp = " .:-=+*#%@";
-const columns = 216;
+const columns = 256;
 const cellWidth = 8;
 const cellHeight = 14;
 const background = [2, 6, 23];
@@ -43,13 +43,14 @@ for (let row = 0; row < rows; row++) {
     const light = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255;
     const index = Math.round(Math.pow(light, 0.42) * (ramp.length - 1));
     const mask = atlas[index];
-    const color = [red, green, blue].map(value => Math.min(255, value * 1.65 + 24));
+    const color = [red, green, blue].map(value => Math.min(255, value * 1.65 + 35));
+    const base = [red, green, blue].map((value, channel) => background[channel] + value * 0.35);
     for (let y = 0; y < cellHeight; y++) {
       for (let x = 0; x < cellWidth; x++) {
         const alpha = mask[y * cellWidth + x] / 255;
         const target = ((row * cellHeight + y) * pixelWidth + column * cellWidth + x) * 3;
         for (let channel = 0; channel < 3; channel++) {
-          pixels[target + channel] = Math.round(background[channel] * (1 - alpha) + color[channel] * alpha);
+          pixels[target + channel] = Math.round(base[channel] * (1 - alpha) + color[channel] * alpha);
         }
       }
     }
@@ -57,4 +58,4 @@ for (let row = 0; row < rows; row++) {
 }
 
 await sharp(pixels, { raw: { width: pixelWidth, height: pixelHeight, channels: 3 } })
-  .webp({ quality: 76, effort: 5, smartSubsample: true }).toFile(output);
+  .webp({ quality: 74, effort: 5, smartSubsample: true }).toFile(output);
