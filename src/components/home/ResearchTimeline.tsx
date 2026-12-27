@@ -13,6 +13,7 @@ const milestones = [
     links: [{ href: "/research/seti", label: "REU research" }, { href: breakthroughListenTalkHref, label: "Watch REU talk" }],
   },
   { date: "Sept. 2026", title: "UTSA Advancement Council", detail: "Spoke about the programs that helped me get started in research." },
+  { date: "Dec. 2026", title: "Mid-resolution search", detail: "Completed a processing pass on archival galaxy-field radio observations; retained candidates and coverage gaps for follow-up.", links: [{ href: "/research/seti", label: "Explore the search" }] },
 ];
 
 export default function ResearchTimeline() {

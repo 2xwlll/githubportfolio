@@ -5,7 +5,7 @@ import Contact from "@/components/home/Contact";
 
 export const metadata: Metadata = {
   title: "Research Software | William Eric Olson",
-  description: "Python projects for tracing AGN ionization cones, detecting radio signals with NoiseChisel, and analyzing Honors College event attendance.",
+  description: "Python projects for tracing AGN ionization cones, searching mid-resolution radio observations for technosignatures, and analyzing Honors College event attendance.",
   alternates: { canonical: "/projects" },
 };
 

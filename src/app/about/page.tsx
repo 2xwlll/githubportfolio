@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const chapters = [
   ["Questions first", "I study physics at UTSA, with minors in mathematics and astrophysics, a 4.00 GPA, and an expected graduation in May 2028. Through the Honors College, APPEX, and the College of Science Work Study Research Training Program, I am preparing for graduate research."],
   ["From images to systems", "Since September 2024, I have studied AGN ionization cones and infrared dust structures with the UTSA Mid-Infrared Astrophysics & Exoplanet Science (MAE) Research Group. My work combines U-Net segmentation, synthetic JWST images, and torus and polar-wind modeling. I presented the cone framework at the Kyoto Torus Workshop in May 2026."],
-  ["A wider signal search", "During my June–August 2026 NSF REU with Breakthrough Listen at UC Berkeley, I searched Green Bank Telescope observations and compared turboSETI and BLISS. Voyager signals, ON/OFF comparisons, and synthetic injections helped test signal recovery and candidate validation."],
+  ["A wider signal search", "My work with Breakthrough Listen began during a summer 2026 NSF REU at UC Berkeley. I later adapted a mid-resolution radio search for archival galaxy fields, using Voyager observations, synthetic injections, and ON/OFF comparisons to test recovery and assess candidate signals."],
   ["Beyond the research", "I give STEM talks at James Madison High School and volunteer as a track and field coach. In September 2026, I was an invited student speaker for UTSA’s College of Sciences Advancement Council, sharing how research programs supported my growth with donors, alumni, and community leaders."],
 ];
 

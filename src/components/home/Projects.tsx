@@ -13,12 +13,12 @@ const projects = [
     href: "https://github.com/2xwlll/IonizationCone-Automation",
   },
   {
-    title: "Radio Signal Detection with NoiseChisel",
-    text: "A workflow that converts radio time–frequency data to FITS images and uses NoiseChisel to identify candidate signal structures.",
+    title: "Mid-resolution technosignature search",
+    text: "A radio search workflow combining SETIcore, independent reference calibration, and candidate assessment across telescope pointings.",
     image: "/images/research/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_59046_81310_DIAG_VOYAGER-1_0015.rawspec.0002_waterfall.png",
     tag: "Radio analysis",
     language: "Python · FITS",
-    update: "Implemented robust row-based normalization and preprocessing to reduce instrumental artifacts.",
+    update: "Processed archival galaxy-field observations and tested recovery with Voyager and controlled injections; coverage and sensitivity limits remain.",
     href: "/research/seti",
   },
   {
@@ -48,7 +48,7 @@ export default function Projects() {
               <h2 className="max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Research software</h2>
             </div>
             <div>
-              <p className="leading-7 text-slate-300">From AGN morphology to radio signals and student engagement, I build reusable tools for analyzing data. My MidRes tutorial and narrowband-search notebooks are also collected in <Link href="/publications" className="font-bold text-cyan-200 hover:text-white">research outputs</Link>.</p>
+              <p className="leading-7 text-slate-300">From AGN morphology to radio signals and student engagement, I build reusable tools for analyzing data. My MidRes tutorial and radio-search materials are also collected in <Link href="/publications" className="font-bold text-cyan-200 hover:text-white">research outputs</Link>.</p>
               <a href="https://github.com/2xwlll" target="_blank" rel="noreferrer" className="mt-5 inline-flex text-sm font-bold text-cyan-200 transition hover:text-white">Follow the work on GitHub ↗</a>
             </div>
           </div>

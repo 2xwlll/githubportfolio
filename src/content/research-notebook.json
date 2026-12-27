@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-24",
+    "topic": "Radio astronomy",
+    "title": "What can a mid-resolution search recover?",
+    "summary": "I completed a processing pass on archival galaxy-field observations and tested how signal placement and processing affect recovery. The catalogue retains 4,038 family records, with time-coverage gaps and unresolved candidate structure preserved for follow-up.",
+    "link": {
+      "label": "Explore the mid-resolution search",
+      "url": "/research/seti"
+    }
+  },
+  {
     "date": "2026-11-23",
     "topic": "Radio astronomy",
     "title": "What fits inside a 2.86 kHz channel?",

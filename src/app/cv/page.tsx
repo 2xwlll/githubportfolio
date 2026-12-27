@@ -7,11 +7,12 @@ import { affiliations, cvPdf, cvUpdated, honors, outreach, presentations, progra
 export const metadata: Metadata = {
   alternates: { canonical: "/cv" },
   title: "Curriculum Vitae | William Eric Olson",
-  description: "Education, research, presentations, honors, outreach, and technical training. Updated November 2026.",
+  description: "Education, research, presentations, honors, outreach, and technical training.",
 };
 
 const experience = [
   ["June–August 2026", "NSF REU Student Researcher", "Breakthrough Listen Initiative · UC Berkeley, California", "Conducted radio technosignature searches with Green Bank Telescope observations. Compared turboSETI and BLISS across high- and mid-frequency-resolution products, testing signal recovery with Voyager observations, ON/OFF comparisons, and synthetic injections."],
+  ["2026", "Mid-resolution technosignature search", "Breakthrough Listen · Green Bank Telescope archival data", "Adapted a SETIcore-based continuous-wave search with OFF-based calibration and overlapping windows. Evaluated recovery with Voyager and controlled injections, and completed an evidence-processing pass over galaxy-field observations while retaining coverage and sensitivity limitations."],
   ["September 2024–present", "Machine Learning for AGN Ionization Cone Detection", "UTSA · San Antonio, Texas", "Developing U-Net models and a modular Python framework for synthetic JWST images, augmentation, training, evaluation, and inference. Applying models to NIRCam and MIRI observations to investigate generalization, and proposed CLOUDY emission modeling to improve synthetic-image realism."],
   ["September 2024–present", "AGN Torus and Polar Wind Modeling", "UTSA · San Antonio, Texas", "Modeling infrared dust emission with FortesFit, CAT3D, CAT3D-Wind, and CLUMPY. Using forward modeling and image deconvolution to investigate dust geometry and polar emission, and comparing model predictions with JWST observations."],
 ];
@@ -21,7 +22,7 @@ const skills = [
   ["Scientific computing", "NumPy, SciPy, Pandas, Astropy, GNU Radio"],
   ["Machine learning", "PyTorch, U-Net, segmentation-models-pytorch"],
   ["Astronomy software & data", "MAST Archive, SAOImage DS9, FITS, GNU Astronomy Utilities (NoiseChisel)"],
-  ["Radio astronomy", "turboSETI, BLISS, blimpy, filterbank analysis, spectral analysis"],
+  ["Radio astronomy", "SETIcore, turboSETI, BLISS, blimpy, filterbank analysis, spectral analysis"],
   ["Visualization", "Matplotlib"],
   ["Development tools", "Git, Linux, remote SSH workflows, Jupyter Notebook, LaTeX"],
 ];
@@ -40,7 +41,7 @@ export default function CVPage() {
       <Navbar />
       <header className="border-b border-white/10 bg-slate-900/70">
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-36 sm:px-8 sm:pt-44">
-          <p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Curriculum vitae · Updated {cvUpdated}</p>
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Curriculum vitae · PDF updated {cvUpdated}</p>
           <div className="mt-5 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
               <h1 className="text-5xl font-black tracking-[-.045em] text-white sm:text-7xl">William Olson</h1>
@@ -95,7 +96,7 @@ export default function CVPage() {
               <ul className="mt-4 space-y-4 leading-7 text-slate-300">
                 <li><a href="https://github.com/2xwlll/IonizationCone-Automation" target="_blank" rel="noreferrer" className="font-bold text-cyan-200 hover:text-white">Ionization Cone Automation Pipeline ↗</a><p>Synthetic AGN imaging, augmentation, U-Net training, inference, and evaluation for reproducible JWST experiments.</p></li>
                 <li><a href="https://github.com/2xwlll/SPICESsense" target="_blank" rel="noreferrer" className="font-bold text-cyan-200 hover:text-white">Honors College Event Analyzer ↗</a><p>Attendance statistics and visualizations using event categories, SPICES themes, and keyword relationships.</p></li>
-                <li><Link href="/research/seti" className="font-bold text-cyan-200 hover:text-white">Radio Signal Detection with NoiseChisel →</Link><p>Radio time–frequency data converted to FITS, with robust row-based normalization to reduce instrumental artifacts before detection.</p></li>
+                <li><Link href="/research/seti" className="font-bold text-cyan-200 hover:text-white">Mid-resolution technosignature search →</Link><p>SETIcore-based detection, injection recovery, and ON/OFF candidate assessment in archival galaxy-field observations.</p></li>
               </ul>
             </div>
             <div className="mt-6 rounded-2xl border border-white/10 bg-white/[.035] p-6">
