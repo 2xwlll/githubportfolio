@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import AsciiAccent from "@/components/AsciiAccent";
 import AsciiBlackHole from "@/components/labs/AsciiBlackHole";
-import Projects from "./Projects";
-import { researchTopics, type ResearchTopic } from "@/lib/research";
+import { majorProjects, type ResearchTopic } from "@/lib/research";
 
 function ResearchCard({ topic }: { topic: ResearchTopic }) {
   const { slug, title, image, imageAlt, caption, featuredResult, resources } = topic;
@@ -56,53 +56,31 @@ function ResearchCard({ topic }: { topic: ResearchTopic }) {
   );
 }
 
-export default function ResearchShowcase({ featuredOnly = false }: { featuredOnly?: boolean }) {
-  const topics = researchTopics.filter(topic => topic.slug === "agn" || topic.slug === "seti");
-  const methods = researchTopics.find(topic => topic.slug === "ml");
-  const future = researchTopics.filter(topic => topic.status === "Future direction");
-  const Heading = featuredOnly ? "h2" : "h1";
-
+export default function ResearchShowcase() {
   return (
     <section id="research" className="scroll-mt-8 py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-8 grid grid-cols-[1fr_auto] items-center gap-x-3 sm:gap-x-6">
-          <Heading className="text-2xl font-extrabold tracking-tight text-white sm:text-5xl">Research projects</Heading>
+          <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-5xl">Major projects</h2>
           <Link href="/observatory/ascii" aria-label="Explore the interactive ASCII black hole" prefetch={false}
             className="w-24 shrink-0 rounded-xl opacity-90 transition hover:opacity-100 sm:row-span-2 sm:w-44">
             <AsciiBlackHole compact />
           </Link>
           <div className="col-span-2 flex flex-wrap items-center gap-x-5 text-sm font-bold sm:col-span-1 sm:mt-3">
-            {featuredOnly && <Link href="/research" className="inline-flex min-h-11 items-center text-cyan-200 hover:text-white">All research →</Link>}
-            <Link href="/research#research-notebook" prefetch={false} className="inline-flex min-h-11 items-center text-slate-300 hover:text-white">Research notebook</Link>
+            <Link href="/research" className="inline-flex min-h-11 items-center text-cyan-200 hover:text-white">All research →</Link>
             <Link href="/observatory" prefetch={false} className="inline-flex min-h-11 items-center text-amber-200 hover:text-white">Try an experiment →</Link>
           </div>
         </div>
         <div id="projects" className="grid scroll-mt-24 gap-6 lg:grid-cols-2">
-          {topics.map(topic => <ResearchCard key={topic.slug} topic={topic} />)}
+          {majorProjects.map(topic => <ResearchCard key={topic.slug} topic={topic} />)}
         </div>
-        {!featuredOnly && (
-          <>
-            {methods && (
-              <section className="mt-12 border-t border-white/10 pt-8">
-                <h2 className="text-2xl font-bold text-white">Methods</h2>
-                <Link href="/research/ml" className="mt-5 block max-w-3xl">
-                  <h3 className="text-xl font-bold text-cyan-200 hover:text-white">{methods.title} →</h3>
-                  <p className="mt-2 leading-7 text-slate-300">{methods.summary}</p>
-                </Link>
-              </section>
-            )}
-            <Projects />
-            <section className="mt-12 border-t border-white/10 pt-8">
-              <h2 className="text-2xl font-bold text-white">Future interests</h2>
-              {future.map(topic => (
-                <Link key={topic.slug} href={`/research/${topic.slug}`} className="mt-5 block max-w-3xl">
-                  <h3 className="text-xl font-bold text-cyan-200 hover:text-white">{topic.title} →</h3>
-                  <p className="mt-2 leading-7 text-slate-300">{topic.summary}</p>
-                </Link>
-              ))}
-            </section>
-          </>
-        )}
+        <AsciiAccent subject="signal" divider className="my-6" />
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+          <p className="text-sm leading-6 text-slate-300">Honors College Event Analyzer, Speed Food, Languid Elements and more</p>
+          <Link href="/projects" className="inline-flex min-h-11 items-center text-sm font-bold text-cyan-200 hover:text-white">
+            View more projects →
+          </Link>
+        </div>
       </div>
     </section>
   );

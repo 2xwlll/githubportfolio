@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Contact from "@/components/home/Contact";
+import AsciiAccent from "@/components/AsciiAccent";
 import Navbar from "@/components/Navbar";
 import { getResearchTopic, researchTopics } from "@/lib/research";
 import scenes from "@/content/cone-fade.json";
@@ -31,8 +32,8 @@ export default async function ResearchTopicPage({ params }: Props) {
   if (!item) notFound();
 
   const { featuredResult } = item;
-  const featuredResources = item.resources?.filter((resource) => resource.featured) ?? [];
-  const additionalResources = item.slug === "seti" ? item.resources ?? [] : item.resources?.filter((resource) => !resource.featured) ?? [];
+  const featuredResources = item.resources?.filter(resource => resource.featured) ?? [];
+  const additionalResources = item.resources?.filter(resource => !resource.featured) ?? [];
 
   return <main className="min-h-screen bg-slate-950 text-slate-100">
     <Navbar />
@@ -48,7 +49,7 @@ export default async function ResearchTopicPage({ params }: Props) {
         </div>
       </header>
 
-      {item.slug === "seti" && <SetiResults />}
+      {item.slug === "seti" && <SetiResults resources={featuredResources} />}
 
       {featuredResult && item.slug !== "seti" && (
         <section aria-labelledby="featured-result-title" className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -108,7 +109,10 @@ export default async function ResearchTopicPage({ params }: Props) {
         </section>
       )}
 
-      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.2fr_.8fr]">
+      <div className="mx-auto mt-10 max-w-6xl px-5 sm:px-8">
+        <AsciiAccent subject={item.slug === "agn" ? "cone" : item.slug === "seti" ? "dish" : item.slug === "ml" ? "code" : "planet"} divider />
+      </div>
+      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.2fr_.8fr]">
         <div><p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Research focus</p><h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Scientific motivation</h2><p className="mt-7 text-lg leading-8 text-slate-300">{item.whyItMatters}</p><p className="mt-5 leading-8 text-slate-400">{item.challenge}</p></div>
         <aside className="rounded-2xl border border-white/10 bg-slate-900 p-7"><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Methods & tools</p><ul className="mt-5 space-y-3">{item.methods.map((method) => <li key={method} className="flex gap-3 text-slate-300"><span className="text-cyan-300">✦</span>{method}</li>)}</ul></aside>
       </section>
@@ -127,14 +131,14 @@ export default async function ResearchTopicPage({ params }: Props) {
             ))}
           </div>
           {additionalResources.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-4">
-              {additionalResources.map((resource) => (
-                <a key={resource.href} href={resource.href} target="_blank" rel="noreferrer" className="group rounded-2xl border border-cyan-200/30 bg-cyan-300/10 px-6 py-5 transition hover:bg-cyan-300 hover:text-slate-950">
-                  <span className="font-extrabold text-cyan-100 group-hover:text-slate-950">{resource.label} ↗</span>
-                  <span className="mt-1 block text-sm text-slate-400 group-hover:text-slate-700">{resource.detail}</span>
-                </a>
+            <ul className="mt-8 divide-y divide-white/10 border-t border-white/10">
+              {additionalResources.map(resource => (
+                <li key={resource.href} className="py-4">
+                  <a href={resource.href} className="font-bold text-cyan-200 hover:text-white">{resource.label} ↗</a>
+                  <p className="mt-1 text-sm leading-6 text-slate-300">{resource.detail}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       </section>

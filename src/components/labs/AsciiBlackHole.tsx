@@ -13,21 +13,28 @@ const palettes = {
 type Palette = keyof typeof palettes;
 type Point = { x: number; y: number };
 
-function sample(image: HTMLImageElement, columns: number) {
-  const rows = Math.round(columns * image.naturalHeight / image.naturalWidth * cellWidth / cellHeight);
+function sample(image: HTMLImageElement, columns: number, portrait: boolean) {
+  const aspect = portrait ? 1 : image.naturalHeight / image.naturalWidth;
+  const rows = Math.round(columns * aspect * cellWidth / cellHeight);
   const source = document.createElement("canvas");
   source.width = columns;
   source.height = rows;
   const context = source.getContext("2d")!;
   context.imageSmoothingQuality = "high";
-  context.drawImage(image, 0, 0, columns, rows);
+  if (portrait) {
+    const size = image.naturalWidth;
+    context.drawImage(image, 0, size * 0.13, size, size, 0, 0, columns, rows);
+  } else {
+    context.drawImage(image, 0, 0, columns, rows);
+  }
   const pixels = context.getImageData(0, 0, columns, rows).data;
   return Array.from({ length: rows }, (_, row) => {
     let line = "";
     for (let column = 0; column < columns; column++) {
       const offset = (row * columns + column) * 4;
       const brightness = (pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722) / 255;
-      line += ramp[Math.round(Math.sqrt(brightness) * (ramp.length - 1))];
+      const intensity = Math.sqrt(portrait ? Math.max(0, 1 - brightness / 0.82) : brightness);
+      line += ramp[Math.round(intensity * (ramp.length - 1))];
     }
     return line;
   });
@@ -57,14 +64,14 @@ function draw(context: CanvasRenderingContext2D, lines: string[], palette: Palet
   }
 }
 
-export default function AsciiBlackHole({ compact = false }: { compact?: boolean }) {
+export default function AsciiBlackHole({ compact = false, portrait = false }: { compact?: boolean; portrait?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [image, setImage] = useState<HTMLImageElement | null>(null);
-  const [columns, setColumns] = useState(compact ? 48 : 120);
-  const [palette, setPalette] = useState<Palette>("Ember");
+  const [columns, setColumns] = useState(portrait ? 72 : compact ? 48 : 120);
+  const [palette, setPalette] = useState<Palette>(portrait ? "Ice" : "Ember");
   const [pointer, setPointer] = useState<Point | null>(null);
   const [message, setMessage] = useState("");
-  const lines = useMemo(() => image ? sample(image, columns) : [], [image, columns]);
+  const lines = useMemo(() => image ? sample(image, columns, portrait) : [], [image, columns, portrait]);
 
   useEffect(() => {
     const poster = new Image();
@@ -72,13 +79,13 @@ export default function AsciiBlackHole({ compact = false }: { compact?: boolean 
       if (!compact && window.matchMedia("(max-width: 640px)").matches) setColumns(72);
       setImage(poster);
     };
-    poster.onerror = () => setMessage("The black-hole image couldn’t load.");
-    poster.src = "/images/general/black-hole-poster.webp";
+    poster.onerror = () => setMessage("The image couldn’t load.");
+    poster.src = portrait ? "/images/profile/current_headshot.jpg" : "/images/general/black-hole-poster.webp";
     return () => {
       poster.onload = null;
       poster.onerror = null;
     };
-  }, [compact]);
+  }, [compact, portrait]);
 
   useEffect(() => {
     const context = canvas.current?.getContext("2d");
@@ -113,8 +120,8 @@ export default function AsciiBlackHole({ compact = false }: { compact?: boolean 
   return (
     <div className={compact ? "w-full" : "mt-6"}>
       <canvas ref={canvas} width={columns * cellWidth} height={lines.length * cellHeight || 680}
-        className={`aspect-[1040/600] w-full touch-pan-y focus-visible:outline-2 focus-visible:outline-cyan-200 ${compact ? "" : "rounded-2xl bg-black"}`}
-        aria-hidden={compact} tabIndex={compact ? undefined : 0} aria-label="ASCII black hole. Move the pointer or use the arrow keys to swirl the characters. Escape clears the effect."
+        className={`${portrait ? "aspect-square" : "aspect-[1040/600]"} w-full touch-pan-y focus-visible:outline-2 focus-visible:outline-cyan-200 ${compact ? "" : "rounded-2xl bg-black"}`}
+        aria-hidden={compact} tabIndex={compact ? undefined : 0} aria-label={compact ? undefined : "ASCII black hole. Move the pointer or use the arrow keys to swirl the characters. Escape clears the effect."}
         onPointerMove={movePointer}
         onPointerDown={movePointer}
         onPointerLeave={() => setPointer(null)}

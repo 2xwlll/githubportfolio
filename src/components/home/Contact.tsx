@@ -1,3 +1,4 @@
+import AsciiAccent from "@/components/AsciiAccent";
 import Image from "next/image";
 import Link from "next/link";
 import { researchAdvisor } from "@/lib/cv";
@@ -24,6 +25,7 @@ export default function Contact() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <AsciiAccent subject="envelope" />
           <p>AGN · machine learning · radio astronomy</p>
           <Link href="/observatory" prefetch={false} className="text-cyan-200/70 transition hover:text-cyan-100"><span aria-hidden="true">✦ </span>After hours</Link>
         </div>

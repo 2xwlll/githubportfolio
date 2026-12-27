@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
+import MonsterGallery from "@/components/MonsterGallery";
+import AsciiAccent from "@/components/AsciiAccent";
 import HobbyStickers from "@/components/HobbyStickers";
 
 export const metadata: Metadata = {
@@ -21,13 +23,16 @@ export default function HobbiesPage() {
     <main className="min-h-screen overflow-hidden bg-slate-950 px-5 pb-24 pt-32 text-slate-100 sm:px-8">
       <Navbar />
       <article className="relative mx-auto max-w-4xl">
-        <header className="grid gap-8 border-b border-white/10 pb-12 sm:grid-cols-[1fr_10rem] sm:items-center">
+        <header className="grid gap-8 border-b border-white/10 pb-12 sm:grid-cols-[1fr_14rem] sm:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Mind · Hobbies</p>
             <h1 className="mt-4 text-5xl font-black tracking-tight text-white">Outside the lab.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">I read, play strategy games, study nutrition, and occasionally turn stray ideas into small software projects. Mostly, I enjoy learning how systems fit together.</p>
           </div>
-          <video autoPlay loop muted playsInline aria-hidden="true" className="hidden aspect-square w-36 object-contain sm:block"><source src="/images/gifs/yugioh_floating_puzzle.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)" /></video>
+          <figure className="mx-auto w-full max-w-56 rotate-3 rounded-2xl border border-violet-300/30 bg-slate-900 p-2 shadow-xl transition-transform hover:rotate-0 motion-reduce:transition-none">
+            <Image src="/images/profile/low-poly-portrait.png" alt="William as a low-poly game character at dusk"
+              width={1448} height={1086} sizes="224px" className="rounded-xl" />
+          </figure>
         </header>
         <HobbyStickers />
 
@@ -46,7 +51,9 @@ export default function HobbiesPage() {
           </div>
         </section>
 
-        <section className="grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-[1fr_16rem] sm:items-center">
+        <MonsterGallery />
+        <AsciiAccent subject="cards" divider />
+        <section className="grid gap-10 border-white/10 pt-10 sm:grid-cols-[1fr_16rem] sm:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Occasional side quests</p>
             <p className="mt-5 leading-8 text-slate-400">Sometimes an idea turns into code. Sometimes it turns into another build, another deck, or another evening exploring.</p>
@@ -56,7 +63,7 @@ export default function HobbiesPage() {
             </div>
           </div>
           <figure className="relative mx-auto mt-2 w-full max-w-72 rotate-3 rounded-2xl border border-white/15 bg-slate-900 p-3 shadow-2xl">
-            <Image src="/images/hobbies/ChatGPT Image Sep 12, 2026, 09_30_16 PM.png" alt="Toadally Awesome floating through a lantern-lit garden on a lily pad" width={1536} height={1024} sizes="(min-width: 640px) 240px, 75vw" className="aspect-[3/2] w-full rounded-xl object-cover" />
+            <Image src="/images/hobbies/toadally-garden.png" alt="Toadally Awesome floating through a lantern-lit garden on a lily pad" width={1536} height={1024} sizes="(min-width: 640px) 240px, 75vw" className="aspect-[3/2] w-full rounded-xl object-cover" />
             <figcaption className="px-2 pb-1 pt-3 text-sm font-medium text-slate-400">A little room for imagination.</figcaption>
             <picture className="absolute -right-4 -top-14 block w-28 -rotate-12 sm:-right-8 sm:w-36">
               <source media="(prefers-reduced-motion: reduce)" srcSet="/images/hobbies/minecraft-still.webp" />

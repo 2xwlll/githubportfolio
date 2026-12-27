@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import AsciiSprint from "@/components/athletics/AsciiSprint";
 import InteractiveTrack from "@/components/athletics/InteractiveTrack";
 import type { Metadata } from "next";
 
@@ -17,7 +18,8 @@ export default function AthleticsPage() {
         <p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Body · Athletics</p>
         <h1 className="mt-4 text-5xl font-black tracking-tight text-white">Sprinting, strength, and coaching.</h1>
         <p className="mt-7 text-lg leading-8 text-slate-300">I sprint and strength train. Athletics gives me a daily practice in doing precise work at the edge of my ability, then recovering well enough to return and improve.</p>
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+        <div className="mt-7"><AsciiSprint /></div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {[
             ["Sprint training", "I break down starts, acceleration, upright mechanics, and race execution, then use times and video to judge the result."],
             ["Strength and recovery", "Weight training develops force, while nutrition, sleep, and restraint determine whether that work can continue."],

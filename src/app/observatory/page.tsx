@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import scenes from "@/content/cone-fade.json";
 import Link from "next/link";
+import AsciiAccent from "@/components/AsciiAccent";
 import Navbar from "@/components/Navbar";
 import FrogGuide from "@/components/labs/FrogGuide";
 
@@ -42,7 +43,10 @@ export default function ObservatoryPage() {
       <Navbar />
       <div className="mx-auto max-w-6xl">
         <Link href="/" className="text-sm font-bold text-cyan-200">← Home</Link>
-        <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-6xl">After Hours Observatory</h1>
+        <div className="mt-5 flex items-center justify-between gap-4">
+          <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl">After Hours Observatory</h1>
+          <AsciiAccent subject="nebula" className="hidden text-sm sm:flex" />
+        </div>
         <div className="my-6">
           <FrogGuide>Pick an experiment, make a prediction, then check the evidence. I’ll help you along the way.</FrogGuide>
         </div>
@@ -61,6 +65,7 @@ export default function ObservatoryPage() {
             </Link>
           ))}
         </div>
+        <AsciiAccent divider subject="frog" className="mt-10" />
       </div>
     </main>
   );

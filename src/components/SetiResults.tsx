@@ -1,4 +1,4 @@
-import Link from "next/link";
+import type { ResearchTopic } from "@/lib/research";
 
 const positionResults = [
   { label: "Channel center", count: 47, total: 48, percent: "97.9%", color: "bg-emerald-300" },
@@ -12,7 +12,7 @@ const processingResults = [
   { label: "OFF template + median", block: "3,072 channels", count: 16 },
 ];
 
-export default function SetiResults() {
+export default function SetiResults({ resources }: { resources: NonNullable<ResearchTopic["resources"]> }) {
   return <section className="mx-auto max-w-6xl px-5 pt-2 sm:px-8" aria-labelledby="seti-results-title">
     <div className="overflow-hidden rounded-3xl border border-cyan-200/20 bg-slate-900/80">
       <div className="border-b border-white/10 px-6 py-7 sm:px-8">
@@ -58,8 +58,11 @@ export default function SetiResults() {
           {[1, 2, 3, 4, 5, 6].map((scan) => <span key={scan} className={`rounded-lg border px-3 py-2 text-xs font-bold ${scan % 2 ? "border-emerald-300/30 bg-emerald-300/10 text-emerald-200" : "border-violet-300/30 bg-violet-300/10 text-violet-200"}`}>{scan % 2 ? "Target" : "Reference"} {scan}</span>)}
         </div>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-cyan-200">
-          <Link href="/observatory/voyager" className="hover:text-white">Explore the Voyager data →</Link>
-          <a href="https://github.com/2xwlll/midres_narrow" target="_blank" rel="noreferrer" className="hover:text-white">View search code ↗</a>
+          {resources.map(resource => (
+            <a key={resource.href} href={resource.href} className="inline-flex min-h-11 items-center hover:text-white">
+              {resource.cardLabel ?? resource.label} {resource.href.startsWith("/") ? "→" : "↗"}
+            </a>
+          ))}
         </div>
       </div>
     </div>

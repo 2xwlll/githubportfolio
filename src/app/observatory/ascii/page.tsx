@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AsciiAccent from "@/components/AsciiAccent";
 import Navbar from "@/components/Navbar";
 import AsciiBlackHole from "@/components/labs/AsciiBlackHole";
 
@@ -18,6 +19,7 @@ export default function AsciiPage() {
         <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">ASCII black hole</h1>
         <p className="mt-3 leading-7 text-slate-300">Move across the disk to swirl the characters. Use the arrow keys for finer control.</p>
         <AsciiBlackHole />
+        <AsciiAccent subject="stars" divider className="mt-8" />
         <p className="mt-6 max-w-2xl text-sm leading-6 text-slate-400">
           Each character represents the brightness of a patch of the original illustration.
           The swirl is a visual effect. Text exports use the original character positions.

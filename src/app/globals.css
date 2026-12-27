@@ -274,3 +274,95 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer components {
+  .ascii-accent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    color: #7dd3fc;
+    font-size: clamp(0.55rem, 1vw, 0.7rem);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.ascii-accent pre {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  line-height: 1.05;
+  white-space: pre;
+  flex: none;
+}
+
+.ascii-divider {
+  gap: 1rem;
+  width: 100%;
+  opacity: .8;
+}
+
+.ascii-divider::before,
+.ascii-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, transparent, currentColor);
+  opacity: .3;
+}
+
+.ascii-divider::after { transform: scaleX(-1); }
+.ascii-signal, .ascii-dish, .ascii-rocket, .ascii-runner { color: #fde68a; }
+.ascii-frog, .ascii-cone { color: #bef264; }
+.ascii-nebula, .ascii-cards, .ascii-mountain { color: #c4b5fd; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ascii-drift {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-.4rem) rotate(2deg); }
+  }
+
+  @keyframes ascii-pulse {
+    0%, 100% { opacity: .6; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes ascii-glide {
+    0%, 100% { transform: translate(-.7rem, .25rem); }
+    50% { transform: translate(.7rem, -.25rem); }
+  }
+
+  .ascii-planet, .ascii-orbit, .ascii-satellite, .ascii-frog { animation: ascii-drift 6s ease-in-out infinite; }
+  .ascii-comet, .ascii-rocket { animation: ascii-glide 5s ease-in-out infinite; }
+  .ascii-stars, .ascii-signal, .ascii-nebula { animation: ascii-pulse 4s ease-in-out infinite; }
+  .ascii-lab-illustration { animation: ascii-drift 9s ease-in-out infinite; }
+}
+
+.ascii-sprint {
+  position: relative;
+  container-type: inline-size;
+}
+
+.ascii-sprint::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: .5rem;
+  background: repeating-linear-gradient(to right, #67e8f955 0 8px, transparent 8px 14px);
+}
+
+.ascii-stride pre:not(:first-child) { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ascii-sprint {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100cqw - 100%)); }
+  }
+  @keyframes ascii-step {
+    0%, 24.99% { visibility: visible; }
+    25%, 100% { visibility: hidden; }
+  }
+
+  .ascii-stride { animation: ascii-sprint 5s linear infinite; }
+  .ascii-stride pre { animation: ascii-step 600ms step-end infinite; visibility: hidden; }
+}

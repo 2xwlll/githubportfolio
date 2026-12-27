@@ -34,7 +34,7 @@ export const researchTopics: ResearchTopic[] = [
     },
     title: "Ionization Cone Automation",
     eyebrow: "Galaxies · black holes · feedback",
-    summary: "I use machine learning to trace ionization cones and measure their projected geometry in simulated and observed galaxies.",
+    summary: "I train neural networks on simulated galaxy images to trace ionization cones and measure their projected openings.",
     whyItMatters: "Ionization cones trace where radiation from an accreting supermassive black hole escapes. Their shape and extent can reveal how the nucleus is obscured and how its radiation affects gas in the host galaxy.",
     challenge: "Clumpy gas, projection effects, galaxy light, and noise obscure cone boundaries. Manual tracing and model fitting are hard to apply consistently across large samples.",
     introduction: "I simulate cones with known geometry and change one feature of the light at a time. A U-Net predicts the footprint and nucleus location. I use both predictions to estimate the projected axis, full opening and extent.",
@@ -73,7 +73,7 @@ export const researchTopics: ResearchTopic[] = [
       { label: "Measure simulated cones", cardLabel: "Guess the opening", href: "/observatory/cones/angles", detail: "Compare your angle with two U-Nets · Interactive", featured: true },
       { label: "Try the cone mini-lab", cardLabel: "Trace NGC 1068", href: "/observatory/cones", detail: "Mark a cone, reveal a frozen prediction, and inspect the comparison · Interactive", featured: true },
       { label: "View research poster", cardLabel: "Poster (PDF)", href: kyotoPosterHref, detail: "Methods, validation results, and the NGC 1068 proof of concept · PDF", featured: true },
-      { label: "View the analysis code", cardLabel: "GitHub", href: "https://github.com/2xwlll/IonizationCone-Automation", detail: "Synthetic data, U-Net segmentation, and geometric measurements · GitHub", featured: true },
+      { label: "View the analysis code", cardLabel: "Pipeline code", href: "https://github.com/2xwlll/IonizationCone-Automation", detail: "Synthetic data, U-Net segmentation, and geometric measurements · GitHub", featured: true },
     ],
   },
   {
@@ -90,7 +90,7 @@ export const researchTopics: ResearchTopic[] = [
     },
     title: "Mid-resolution technosignature search",
     eyebrow: "Radio astronomy · nearby galaxies · signal recovery",
-    summary: "I searched Breakthrough Listen observations of nearby galaxies for drifting radio signals. I used Voyager 1 and simulated signals to test what the search could recover.",
+    summary: "I searched nearby galaxies for drifting radio signals and tested the search with Voyager 1 and simulated signals.",
     whyItMatters: "A radio search is only as useful as the signals it can find. Mid-resolution data give us a faster view of the sky, with wider frequency channels.",
     challenge: "Those wide channels can hide a signal’s drift. I use known signals, controlled injections, and reference pointings to see what survives the search.",
     introduction: "This project grew from my 2026 Breakthrough Listen REU at UC Berkeley. I adapted a search for steady radio signals and checked the features around each candidate.",
@@ -123,7 +123,7 @@ export const researchTopics: ResearchTopic[] = [
       "Tested how calibration, detector-window size, and a signal’s position change recovery. The charts above show two small experiments.",
       "Compared all six scans around each candidate. Many reviewed features appear in both target and reference pointings, consistent with interference.",
       "Checked three broad features near the hydrogen line. Their profiles are consistent with Galactic hydrogen, assuming the input frequency frame used in the comparison.",
-      "Built a separate NoiseChisel workflow and a tutorial for exploring mid-resolution data.",
+      "I converted radio time–frequency data into FITS images for NoiseChisel, using row normalization to reduce instrumental artifacts. I also published a tutorial on mid-resolution data.",
     ],
     nextSteps: [
       "Test more backgrounds and signal shapes, and measure false-positive rates.",
@@ -132,10 +132,10 @@ export const researchTopics: ResearchTopic[] = [
     ],
     resources: [
       { label: "Try the Voyager mini-lab", cardLabel: "Voyager lab", href: "/observatory/voyager", detail: "Find the carrier and compare spectral resolution · Interactive", featured: true },
-      { label: "Open my Voyager Colab tutorial", cardLabel: "Colab tutorial", href: voyagerTutorial, detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab", featured: true },
+      { label: "Open my Voyager Colab tutorial", cardLabel: "Voyager tutorial", href: voyagerTutorial, detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab", featured: true },
       { label: "Watch REU talk", href: breakthroughListenTalkHref, detail: "My talk at the Breakthrough Listen Undergraduate Research Symposium · Video", featured: true },
-      { label: "Open the MidRes tutorial", href: "https://github.com/2xwlll/midres-tutorial", detail: "A notebook introduction to the data and workflow · GitHub" },
-      { label: "View the search repository", cardLabel: "GitHub", href: "https://github.com/2xwlll/midres_narrow", detail: "Mid-resolution narrowband search code and research materials · GitHub" },
+      { label: "Mid-resolution SETI tutorial", href: "https://github.com/2xwlll/midres-tutorial", detail: "A notebook introduction to the data and workflow · GitHub" },
+      { label: "View the search repository", cardLabel: "Search code", href: "https://github.com/2xwlll/midres_narrow", detail: "Mid-resolution narrowband search code and research materials · GitHub", featured: true },
     ],
   },
   {
@@ -215,6 +215,8 @@ export const researchTopics: ResearchTopic[] = [
     ],
   },
 ];
+
+export const majorProjects = researchTopics.filter(topic => topic.slug === "agn" || topic.slug === "seti");
 
 export function getResearchTopic(slug: string) {
   return researchTopics.find((topic) => topic.slug === slug);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AsciiAccent from "@/components/AsciiAccent";
 import Navbar from "@/components/Navbar";
 import ConeFade from "@/components/labs/ConeFade";
 import FrogGuide from "@/components/labs/FrogGuide";
@@ -28,7 +29,8 @@ export default function ConeAnglesPage() {
           <FrogGuide>Where does a cone end when the gas fades into darkness? Try measuring six simulated scenes. I’ve put the telescope away for this one.</FrogGuide>
         </div>
         <ConeFade />
-        <section className="mt-14 border-t border-white/15 pt-10">
+        <AsciiAccent divider subject="cone" className="mt-12" />
+        <section className="pt-8">
           <h2 className="text-3xl font-extrabold tracking-tight text-white">A better mask, a worse angle</h2>
           <p className="mt-4 max-w-3xl leading-7 text-slate-300">
             On soft gas, retraining improved the overlap between the predicted and reference pixels. The estimated nucleus moved farther from its true position on average. That shift changes the angle to every pixel in the mask.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AsciiAccent from "@/components/AsciiAccent";
 import Navbar from "@/components/Navbar";
 import Contact from "@/components/home/Contact";
 import { outreach } from "@/lib/cv";
@@ -23,7 +24,8 @@ export default function OutreachPage() {
         </div>
       </header>
       <section aria-label="Outreach experience" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="border-t border-white/10">
+        <AsciiAccent subject="rocket" divider />
+        <div>
           {outreach.map((item) => (
             <article key={item.title} className="grid gap-5 border-b border-white/10 py-8 md:grid-cols-[11rem_1fr]">
               <p className="text-xs font-bold uppercase tracking-[.17em] text-cyan-300">{item.date}</p>

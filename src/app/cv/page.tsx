@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AsciiAccent from "@/components/AsciiAccent";
 import Navbar from "@/components/Navbar";
 import Contact from "@/components/home/Contact";
 import { affiliations, cvPdf, cvUpdated, honors, outreach, presentations, programs } from "@/lib/cv";
@@ -53,7 +54,10 @@ export default function CVPage() {
       </header>
       <div className="mx-auto max-w-6xl space-y-20 px-5 py-20 sm:px-8">
         <section>
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Education</p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Education</p>
+            <AsciiAccent subject="book" />
+          </div>
           <div className="mt-6 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-[1fr_auto]">
             <div>
               <h2 className="text-2xl font-extrabold text-white">University of Texas at San Antonio</h2>
@@ -120,7 +124,7 @@ export default function CVPage() {
                 </div>
               </section>
             ))}
-            <a href="/publications" className="mt-6 inline-flex text-sm font-bold text-cyan-200">View posters and public software →</a>
+            <a href="/publications" className="mt-6 inline-flex text-sm font-bold text-cyan-200">View talks and posters →</a>
           </div>
         </section>
       </div>

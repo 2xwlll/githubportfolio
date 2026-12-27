@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import HeroStatements from "@/components/HeroStatements";
+import AsciiAccent from "@/components/AsciiAccent";
 import HeroVideo from "@/components/HeroVideo";
 
 export default function Hero() {
@@ -11,18 +13,19 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_20%,rgba(34,211,238,.18),transparent_32%),linear-gradient(0deg,#020617_0%,transparent_38%)]" />
       <div aria-hidden="true" className="hero-orbit hero-orbit-one"><span /></div>
       <div aria-hidden="true" className="hero-orbit hero-orbit-two"><span /></div>
+      <AsciiAccent subject="satellite" className="absolute right-[12%] top-[18%] hidden opacity-80 md:flex" />
+      <AsciiAccent subject="comet" className="absolute right-[15%] top-[68%] hidden opacity-75 lg:flex" />
+      <AsciiAccent subject="stars" className="absolute right-[38%] top-[16%] hidden opacity-60 lg:flex" />
       <div className="mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 sm:pb-24">
         <div className="max-w-3xl">
-          <Image src="/images/profile/highres_headshot.jpg" alt="William Eric Olson" width={128} height={128} priority className="mb-7 mt-5 h-28 w-28 rounded-[2rem] border-2 border-cyan-100/50 object-cover object-center shadow-2xl shadow-cyan-950/50 sm:h-32 sm:w-32" />
+          <Image src="/images/profile/william-olson.jpg" alt="William Eric Olson" width={256} height={256} sizes="(min-width: 640px) 128px, 112px" priority className="mb-7 mt-5 h-28 w-28 rounded-[2rem] border-2 border-cyan-100/50 object-cover object-[center_30%] shadow-2xl shadow-cyan-950/50 sm:h-32 sm:w-32" />
           <h1 className="max-w-2xl text-5xl font-black leading-[.9] tracking-[-.055em] text-white sm:text-7xl lg:text-8xl">William<br /><span className="text-cyan-100">Eric Olson</span></h1>
-          <p className="mt-6 max-w-xl text-xl leading-8 text-cyan-100 sm:text-2xl sm:leading-9">
-            I use machine learning to measure <strong>ionization cones</strong> in active galaxies and search radio data for <strong>signs of technology</strong>.
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">Undergraduate Researcher at UT San Antonio</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <HeroStatements />
+          <p className="mt-2 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">Undergraduate Researcher at UT San Antonio</p>
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/#research" className="button-sweep rounded-full bg-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200">Research <span aria-hidden="true">↓</span></Link>
             <Link href="/cv" className="button-sweep rounded-full border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-white/10">View CV</Link>
-            <Link href="/publications" className="rounded-full py-3.5 text-sm font-semibold text-cyan-200 transition hover:text-white sm:px-4">Research outputs <span aria-hidden="true">↗</span></Link>
+            <Link href="/publications" className="rounded-full py-3.5 text-sm font-semibold text-cyan-200 transition hover:text-white sm:px-4">Talks &amp; posters <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </div>
