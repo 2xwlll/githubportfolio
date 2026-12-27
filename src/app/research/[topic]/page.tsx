@@ -43,8 +43,7 @@ export default async function ResearchTopicPage({ params }: Props) {
         <div className={`relative mx-auto w-full max-w-6xl px-5 sm:px-8 ${featuredResult ? "pb-9 sm:pb-12" : "pb-16 sm:pb-24"}`}>
           <Link href="/research" className="mb-8 inline-block text-sm font-bold text-cyan-200 transition hover:text-white">← All research</Link>
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.2em] text-cyan-300"><span>{item.eyebrow}</span><span className="rounded-full border border-cyan-200/30 bg-slate-950/50 px-3 py-1.5 text-cyan-100 backdrop-blur">{item.status}</span></div>
-          <h1 className="mt-5 max-w-4xl text-5xl font-black tracking-[-.045em] text-white sm:text-7xl">{item.shortTitle}</h1>
-          <p className="mt-4 text-xl font-bold text-slate-200 sm:text-2xl">{item.title}</p>
+          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-[-.045em] text-white sm:text-6xl">{item.title}</h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">{item.summary}</p>
         </div>
       </header>
@@ -110,14 +109,14 @@ export default async function ResearchTopicPage({ params }: Props) {
       )}
 
       <section className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.2fr_.8fr]">
-        <div><p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Research focus</p><h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">The question and why it matters</h2><p className="mt-7 text-lg leading-8 text-slate-300">{item.whyItMatters}</p><p className="mt-5 leading-8 text-slate-400">{item.challenge}</p></div>
+        <div><p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Research focus</p><h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Scientific motivation</h2><p className="mt-7 text-lg leading-8 text-slate-300">{item.whyItMatters}</p><p className="mt-5 leading-8 text-slate-400">{item.challenge}</p></div>
         <aside className="rounded-2xl border border-white/10 bg-slate-900 p-7"><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Methods & tools</p><ul className="mt-5 space-y-3">{item.methods.map((method) => <li key={method} className="flex gap-3 text-slate-300"><span className="text-cyan-300">✦</span>{method}</li>)}</ul></aside>
       </section>
 
       <section className="border-y border-white/10 bg-slate-900/70 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">My approach</p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-white">{item.slug === "seti" ? "What I worked on" : "What I am doing now"}</h2>
+          <h2 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-white">{item.slug === "seti" ? "Search development" : "Current work"}</h2>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-300">{item.introduction}</p>
           <div className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {item.progress.map((result, index) => (

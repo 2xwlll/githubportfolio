@@ -2,7 +2,7 @@
   {
     "date": "2026-12-24",
     "topic": "Active galactic nuclei",
-    "title": "Can a better mask give a worse angle?",
+    "title": "Mask overlap and opening-angle error",
     "summary": "I softened the edges of simulated cones while keeping their geometry and total light fixed. Retraining improved pixel overlap, but mean opening error rose by 2.13°. When I supplied the true nucleus location, the error fell to 2.54°.",
     "link": {
       "label": "Measure the cones and inspect the results",
@@ -12,7 +12,7 @@
   {
     "date": "2026-12-24",
     "topic": "Radio astronomy",
-    "title": "What can a mid-resolution search recover?",
+    "title": "Mid-resolution search results",
     "summary": "I completed a processing pass on archival galaxy-field observations and tested how signal placement and processing affect recovery. The catalogue retains 4,038 family records, with time-coverage gaps and unresolved candidate structure preserved for follow-up.",
     "link": {
       "label": "Explore the mid-resolution search",
@@ -22,7 +22,7 @@
   {
     "date": "2026-11-23",
     "topic": "Radio astronomy",
-    "title": "What fits inside a 2.86 kHz channel?",
+    "title": "Voyager 1 at two spectral resolutions",
     "summary": "I compared two views of the same Voyager 1 scan. The carrier drifts across fine channels about 2.79 Hz wide, while the mid-resolution view shows the occupied 2.86 kHz channel without resolving that drift. The interactive waterfall lets you inspect both views.",
     "link": {
       "label": "Explore the Voyager data",

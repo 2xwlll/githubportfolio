@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 const links = [
   ["About", "/#about", "about"],
   ["Research", "/#research", "research"],
-  ["Projects", "/#projects", "projects"],
   ["CV", "/#cv", "cv"],
   ["Beyond the lab", "/#philosophy", "philosophy"],
   ["Outreach", "/outreach", "outreach"],
@@ -17,7 +16,6 @@ const links = [
 const scrollSections = [
   ["research", "research"],
   ["about", "about"],
-  ["projects", "projects"],
   ["cv", "cv"],
   ["philosophy", "philosophy"],
   ["outreach", "outreach"],
@@ -91,7 +89,7 @@ export default function Navbar() {
           <div className="group relative py-2">
             <Link href="/#research" className={`${linkClass("research")} inline-flex items-center gap-1.5`} aria-current={navActive === "research" ? "location" : undefined} onClick={() => setActiveSection("research")}>Research <span aria-hidden="true" className="text-[10px] transition group-hover:rotate-180 group-focus-within:rotate-180">▾</span></Link>
             <div className="invisible absolute left-1/2 top-full w-56 -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-slate-950/95 p-2 opacity-0 shadow-2xl backdrop-blur-xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              <Link href="/research" className="block rounded-xl px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10 hover:text-cyan-200"><span className="block font-bold">Research areas</span><span className="mt-1 block text-xs text-slate-500">Questions, methods, and progress</span></Link>
+              <Link href="/research" className="block rounded-xl px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10 hover:text-cyan-200"><span className="block font-bold">Research projects</span><span className="mt-1 block text-xs text-slate-500">Projects, methods, and results</span></Link>
               <Link href="/publications" className="block rounded-xl px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10 hover:text-cyan-200"><span className="block font-bold">Research outputs</span><span className="mt-1 block text-xs text-slate-500">Posters, software, and tutorials</span></Link>
             </div>
           </div>
@@ -108,7 +106,7 @@ export default function Navbar() {
           <Link href="/#about" onClick={() => closeMobile("about")} aria-current={navActive === "about" ? "location" : undefined} className={`rounded-lg px-3 py-3 text-sm font-medium ${navActive === "about" ? "bg-white/10 text-cyan-200" : "text-slate-200 hover:bg-white/10"}`}>About</Link>
           <Link href="/#research" onClick={() => closeMobile("research")} aria-current={navActive === "research" ? "location" : undefined} className={`rounded-lg px-3 py-3 text-sm font-bold ${navActive === "research" ? "bg-white/10 text-cyan-200" : "text-slate-200 hover:bg-white/10"}`}>Research</Link>
           <div className="mb-2 ml-3 grid border-l border-cyan-300/25 pl-3">
-            <Link href="/research" onClick={() => closeMobile("research")} className="rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/10 hover:text-cyan-200">Research areas</Link>
+            <Link href="/research" onClick={() => closeMobile("research")} className="rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/10 hover:text-cyan-200">Research projects</Link>
             <Link href="/publications" onClick={() => closeMobile("research")} className="rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/10 hover:text-cyan-200">Research outputs</Link>
           </div>
           {links.slice(2).map(([label, href, id]) => <Link key={label} href={href} onClick={() => closeMobile(id)} aria-current={navActive === id ? (id === "outreach" && pathname === "/outreach" ? "page" : "location") : undefined} className={`rounded-lg px-3 py-3 text-sm font-medium ${navActive === id ? "bg-white/10 text-cyan-200" : "text-slate-200 hover:bg-white/10"}`}>{label}</Link>)}

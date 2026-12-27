@@ -1,8 +1,8 @@
 # After-hours observatory
 
-The public entry point is `/observatory`, linked by Professor Ribbit’s small **Explore the observatory** invitation beside the homepage’s selected projects and **After hours** in the footer. The hero remains focused on the scientific introduction. The interactive pages are `/observatory/cones` and `/observatory/voyager`. Professor Ribbit is an original SVG character in `public/images/observatory/`. His animation uses only transforms/opacity and becomes static with reduced motion; the link disables route prefetch.
+The homepage links to `/observatory` through **Try an experiment** in Research projects and **After hours** in the footer. Professor Ribbit is an original SVG character in `public/images/observatory/`. The observatory links to the cone, angle and Voyager experiments.
 
-The homepage does not import the lab clients or their data. Each client fetches its prepared example only after its own page opens. No live model service, user upload, account, or external API key is required.
+The research heading includes a compact interactive ASCII black hole. It uses the homepage poster and links to `/observatory/ascii` for detail, palette and text export controls. The cone and Voyager datasets load only on their respective experiments.
 
 ## Simulated cone angles
 

@@ -34,13 +34,6 @@ const experiments = [
     image: "/images/research/voyager-mid.webp",
     alt: "Voyager 1 radio power in a mid-resolution observation",
   },
-  {
-    title: "ASCII black hole",
-    description: "Turn light into characters, swirl the disk and copy your artwork as text.",
-    href: "/observatory/ascii",
-    image: "/images/general/black-hole-poster.webp",
-    alt: "A glowing disk around a black hole",
-  },
 ];
 
 export default function ObservatoryPage() {
@@ -51,19 +44,19 @@ export default function ObservatoryPage() {
         <Link href="/" className="text-sm font-bold text-cyan-200">← Home</Link>
         <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-6xl">After Hours Observatory</h1>
         <div className="my-6">
-          <FrogGuide>Pick an experiment or play with light. I’ll help you along the way.</FrogGuide>
+          <FrogGuide>Pick an experiment, make a prediction, then check the evidence. I’ll help you along the way.</FrogGuide>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-3">
           {experiments.map(experiment => (
             <Link href={experiment.href} key={experiment.href} className="group flex flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-900/70 transition hover:border-cyan-200/60">
               <div className="relative aspect-[912/560] bg-black">
-                <Image src={experiment.image} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" alt={experiment.alt}
+                <Image src={experiment.image} fill sizes="(min-width: 768px) 33vw, 100vw" alt={experiment.alt}
                   className={experiment.waterfall ? "object-cover" : "object-contain [image-rendering:pixelated]"} />
               </div>
               <div className="flex grow flex-col p-5 sm:p-6">
                 <h2 className="text-2xl font-extrabold text-white group-hover:text-cyan-200">{experiment.title}</h2>
                 <p className="mt-3 leading-7 text-slate-300">{experiment.description}</p>
-                <span className="mt-auto pt-5 text-sm font-bold text-cyan-200">{experiment.href === "/observatory/ascii" ? "Make ASCII art" : "Start experiment"} →</span>
+                <span className="mt-auto pt-5 text-sm font-bold text-cyan-200">Start experiment →</span>
               </div>
             </Link>
           ))}

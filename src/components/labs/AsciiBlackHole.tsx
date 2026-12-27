@@ -57,10 +57,10 @@ function draw(context: CanvasRenderingContext2D, lines: string[], palette: Palet
   }
 }
 
-export default function AsciiBlackHole() {
+export default function AsciiBlackHole({ compact = false }: { compact?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [image, setImage] = useState<HTMLImageElement | null>(null);
-  const [columns, setColumns] = useState(120);
+  const [columns, setColumns] = useState(compact ? 48 : 120);
   const [palette, setPalette] = useState<Palette>("Ember");
   const [pointer, setPointer] = useState<Point | null>(null);
   const [message, setMessage] = useState("");
@@ -69,7 +69,7 @@ export default function AsciiBlackHole() {
   useEffect(() => {
     const poster = new Image();
     poster.onload = () => {
-      if (window.matchMedia("(max-width: 640px)").matches) setColumns(72);
+      if (!compact && window.matchMedia("(max-width: 640px)").matches) setColumns(72);
       setImage(poster);
     };
     poster.onerror = () => setMessage("The black-hole image couldn’t load.");
@@ -78,7 +78,7 @@ export default function AsciiBlackHole() {
       poster.onload = null;
       poster.onerror = null;
     };
-  }, []);
+  }, [compact]);
 
   useEffect(() => {
     const context = canvas.current?.getContext("2d");
@@ -111,10 +111,10 @@ export default function AsciiBlackHole() {
   }
 
   return (
-    <div className="mt-6">
+    <div className={compact ? "w-full" : "mt-6"}>
       <canvas ref={canvas} width={columns * cellWidth} height={lines.length * cellHeight || 680}
-        className="aspect-[1040/600] w-full touch-pan-y rounded-2xl bg-black focus-visible:outline-2 focus-visible:outline-cyan-200"
-        tabIndex={0} aria-label="ASCII black hole. Move the pointer or use the arrow keys to swirl the characters. Escape clears the effect."
+        className={`aspect-[1040/600] w-full touch-pan-y focus-visible:outline-2 focus-visible:outline-cyan-200 ${compact ? "" : "rounded-2xl bg-black"}`}
+        aria-hidden={compact} tabIndex={compact ? undefined : 0} aria-label="ASCII black hole. Move the pointer or use the arrow keys to swirl the characters. Escape clears the effect."
         onPointerMove={movePointer}
         onPointerDown={movePointer}
         onPointerLeave={() => setPointer(null)}
@@ -131,27 +131,31 @@ export default function AsciiBlackHole() {
           });
         }}
       />
-      <div className="mt-6 grid items-center gap-5 sm:grid-cols-2">
-        <label className="font-bold text-slate-200">
-          <span className="flex justify-between">Detail <span className="text-sm font-medium tabular-nums text-cyan-200">{columns} columns</span></span>
-          <input type="range" min={48} max={192} step={8} value={columns}
-            onChange={event => { setColumns(Number(event.target.value)); setMessage(""); }}
-            className="mt-1 block h-11 w-full cursor-pointer accent-cyan-200" />
-        </label>
-        <div className="flex gap-2 sm:justify-end" role="group" aria-label="Color palette">
-          {(Object.keys(palettes) as Palette[]).map(color => (
-            <button key={color} aria-pressed={palette === color} onClick={() => setPalette(color)}
-              className={`min-h-11 rounded-xl border px-4 text-sm font-bold ${palette === color ? "border-cyan-200 bg-cyan-200 text-slate-950" : "border-white/20 hover:border-cyan-200"}`}>
-              {color}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button disabled={!lines.length} onClick={copy} className="min-h-11 rounded-xl bg-cyan-200 px-4 text-sm font-bold text-slate-950 disabled:opacity-50">Copy ASCII</button>
-        <button disabled={!lines.length} onClick={download} className="min-h-11 rounded-xl border border-white/20 px-4 text-sm font-bold hover:border-cyan-200 disabled:opacity-50">Download text</button>
-        <p role="status" className="text-sm text-cyan-100">{message}</p>
-      </div>
+      {!compact && (
+        <>
+          <div className="mt-6 grid items-center gap-5 sm:grid-cols-2">
+            <label className="font-bold text-slate-200">
+              <span className="flex justify-between">Detail <span className="text-sm font-medium tabular-nums text-cyan-200">{columns} columns</span></span>
+              <input type="range" min={48} max={192} step={8} value={columns}
+                onChange={event => { setColumns(Number(event.target.value)); setMessage(""); }}
+                className="mt-1 block h-11 w-full cursor-pointer accent-cyan-200" />
+            </label>
+            <div className="flex gap-2 sm:justify-end" role="group" aria-label="Color palette">
+              {(Object.keys(palettes) as Palette[]).map(color => (
+                <button key={color} aria-pressed={palette === color} onClick={() => setPalette(color)}
+                  className={`min-h-11 rounded-xl border px-4 text-sm font-bold ${palette === color ? "border-cyan-200 bg-cyan-200 text-slate-950" : "border-white/20 hover:border-cyan-200"}`}>
+                  {color}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button disabled={!lines.length} onClick={copy} className="min-h-11 rounded-xl bg-cyan-200 px-4 text-sm font-bold text-slate-950 disabled:opacity-50">Copy ASCII</button>
+            <button disabled={!lines.length} onClick={download} className="min-h-11 rounded-xl border border-white/20 px-4 text-sm font-bold hover:border-cyan-200 disabled:opacity-50">Download text</button>
+            <p role="status" className="text-sm text-cyan-100">{message}</p>
+          </div>
+        </>
+      )}
     </div>
   );
 }

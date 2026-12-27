@@ -14,7 +14,7 @@ export default function AsciiPage() {
     <main className="min-h-screen bg-slate-950 px-5 pb-20 pt-24 text-slate-100 sm:px-8 sm:pt-28">
       <Navbar />
       <div className="mx-auto max-w-4xl">
-        <Link href="/observatory" className="text-sm font-bold text-cyan-200">← Observatory</Link>
+        <Link href="/research" className="text-sm font-bold text-cyan-200">← Research projects</Link>
         <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">ASCII black hole</h1>
         <p className="mt-3 leading-7 text-slate-300">Move across the disk to swirl the characters. Use the arrow keys for finer control.</p>
         <AsciiBlackHole />

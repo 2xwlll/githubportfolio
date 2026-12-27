@@ -4,7 +4,6 @@ import Hero from "@/components/Hero";
 import About from "@/components/home/About";
 import BeyondTheLab from "@/components/home/BeyondTheLab";
 import ResearchShowcase from "@/components/home/ResearchShowcase";
-import Projects from "@/components/home/Projects";
 import Outreach from "@/components/home/Outreach";
 import CV from "@/components/home/CV";
 import Contact from "@/components/home/Contact";
@@ -48,7 +47,6 @@ export default function Home() {
       <Hero />
       <ResearchShowcase featuredOnly />
       <About />
-      <Projects />
       <CV />
       <BeyondTheLab />
       <Outreach />

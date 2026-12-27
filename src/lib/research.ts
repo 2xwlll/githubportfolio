@@ -3,7 +3,6 @@ import { voyagerTutorial } from "@/lib/labs";
 
 export type ResearchTopic = {
   slug: string;
-  shortTitle: string;
   title: string;
   eyebrow: string;
   summary: string;
@@ -33,8 +32,7 @@ export const researchTopics: ResearchTopic[] = [
       evidence: "The Kyoto poster documents the original NGC 1068 example. The angle challenge shows the paired December simulations and the full test results.",
       scope: "The controlled gas experiments measure synthetic recovery. The NGC 1068 example is a proof of concept for observations. My contributions sit within the collaborative UTSA MAE research effort.",
     },
-    shortTitle: "AGN",
-    title: "Active Galactic Nuclei",
+    title: "Ionization Cone Automation",
     eyebrow: "Galaxies · black holes · feedback",
     summary: "I use machine learning to trace ionization cones and measure their projected geometry in simulated and observed galaxies.",
     whyItMatters: "Ionization cones trace where radiation from an accreting supermassive black hole escapes. Their shape and extent can reveal how the nucleus is obscured and how its radiation affects gas in the host galaxy.",
@@ -45,7 +43,7 @@ export const researchTopics: ResearchTopic[] = [
     imageAlt: "Hubble [O III] emission in NGC 1068 with the central region masked",
     status: "Active research",
     featuredResult: {
-      title: "Can a better mask give a worse angle?",
+      title: "Cone recovery with fading gas",
       summary: "On 205 simulated scenes with fading gas, retraining improved pixel overlap but increased the error in the full projected opening angle.",
       measurements: [
         { value: "0.769 → 0.879", label: "Mean mask overlap (IoU)" },
@@ -90,8 +88,7 @@ export const researchTopics: ResearchTopic[] = [
       evidence: "The Voyager tutorial and interactive lab show the data and observing cadence. The research repository contains code and examples; the search results below describe the completed processing snapshot.",
       scope: "The search processing pass is complete for the available data, with seven original groups still partially covered. All 4,038 family records remain retained. No confirmed extraterrestrial technosignature or survey-wide completeness limit follows from this analysis.",
     },
-    shortTitle: "SETI",
-    title: "Searching for technosignatures in mid-resolution radio data",
+    title: "Mid-resolution technosignature search",
     eyebrow: "Radio astronomy · nearby galaxies · signal recovery",
     summary: "I searched Breakthrough Listen observations of nearby galaxies for drifting radio signals. I used Voyager 1 and simulated signals to test what the search could recover.",
     whyItMatters: "A radio search is only as useful as the signals it can find. Mid-resolution data give us a faster view of the sky, with wider frequency channels.",
@@ -138,7 +135,7 @@ export const researchTopics: ResearchTopic[] = [
       { label: "Open my Voyager Colab tutorial", cardLabel: "Colab tutorial", href: voyagerTutorial, detail: "A guided mid-resolution Voyager analysis with the ON/OFF cadence · Google Colab", featured: true },
       { label: "Watch REU talk", href: breakthroughListenTalkHref, detail: "My talk at the Breakthrough Listen Undergraduate Research Symposium · Video", featured: true },
       { label: "Open the MidRes tutorial", href: "https://github.com/2xwlll/midres-tutorial", detail: "A notebook introduction to the data and workflow · GitHub" },
-      { label: "View the search repository", href: "https://github.com/2xwlll/midres_narrow", detail: "Mid-resolution narrowband search code and research materials · GitHub" },
+      { label: "View the search repository", cardLabel: "GitHub", href: "https://github.com/2xwlll/midres_narrow", detail: "Mid-resolution narrowband search code and research materials · GitHub" },
     ],
   },
   {
@@ -149,7 +146,6 @@ export const researchTopics: ResearchTopic[] = [
       evidence: "The ionization-cone repository and poster provide a concrete example of these methods in use.",
       scope: "This describes methods developed through my AGN work, rather than a separate independently validated astronomy model.",
     },
-    shortTitle: "ML",
     title: "Machine Learning for Astronomy",
     eyebrow: "Scientific ML · computer vision · inference",
     summary: "I test whether models trained on simulations can recover useful measurements from real astronomical observations.",
@@ -187,7 +183,6 @@ export const researchTopics: ResearchTopic[] = [
   },
   {
     slug: "hwo",
-    shortTitle: "HWO",
     title: "Habitable Worlds Observatory",
     eyebrow: "Future direction · exoplanets · data post-processing",
     summary: "I’m interested in recovering faint exoplanet signals from direct images while preserving their brightness and spectra.",

@@ -17,7 +17,7 @@ export default function SetiResults() {
     <div className="overflow-hidden rounded-3xl border border-cyan-200/20 bg-slate-900/80">
       <div className="border-b border-white/10 px-6 py-7 sm:px-8">
         <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">A closer look</p>
-        <h2 id="seti-results-title" className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">What can we recover?</h2>
+        <h2 id="seti-results-title" className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Signal recovery tests</h2>
         <p className="mt-3 max-w-3xl leading-7 text-slate-300">I added signals with known properties to real observations, then checked which ones the search found. Here are two things those tests showed.</p>
       </div>
 
@@ -52,7 +52,7 @@ export default function SetiResults() {
       </div>
 
       <div className="border-t border-white/10 bg-slate-950/50 px-6 py-7 sm:px-8">
-        <h3 className="text-lg font-bold text-white">How do we check a candidate?</h3>
+        <h3 className="text-lg font-bold text-white">Candidate verification</h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">We compare three views of the target with three reference pointings. A feature in both can point to interference, but a shared feature does not explain every possible nearby signal.</p>
         <div className="mt-5 flex flex-wrap gap-2" aria-label="Observing cadence: target, reference, target, reference, target, reference">
           {[1, 2, 3, 4, 5, 6].map((scan) => <span key={scan} className={`rounded-lg border px-3 py-2 text-xs font-bold ${scan % 2 ? "border-emerald-300/30 bg-emerald-300/10 text-emerald-200" : "border-violet-300/30 bg-violet-300/10 text-violet-200"}`}>{scan % 2 ? "Target" : "Reference"} {scan}</span>)}

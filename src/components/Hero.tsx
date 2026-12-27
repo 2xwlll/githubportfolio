@@ -25,9 +25,6 @@ export default function Hero() {
             <Link href="/publications" className="rounded-full py-3.5 text-sm font-semibold text-cyan-200 transition hover:text-white sm:px-4">Research outputs <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
-        <Link href="/observatory/ascii" prefetch={false} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-amber-200 hover:text-white lg:absolute lg:bottom-24 lg:right-[8%]">
-          Explore the black hole in ASCII →
-        </Link>
       </div>
     </section>
   );
