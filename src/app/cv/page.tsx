@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const experience = [
   ["June–August 2026", "NSF REU Student Researcher", "Breakthrough Listen Initiative · UC Berkeley, California", "Conducted radio technosignature searches with Green Bank Telescope observations. Compared turboSETI and BLISS across high- and mid-frequency-resolution products, testing signal recovery with Voyager observations, ON/OFF comparisons, and synthetic injections."],
   ["2026", "Mid-resolution technosignature search", "Breakthrough Listen · Green Bank Telescope archival data", "Adapted a SETIcore-based continuous-wave search with OFF-based calibration and overlapping windows. Evaluated recovery with Voyager and controlled injections, and completed an evidence-processing pass over galaxy-field observations while retaining coverage and sensitivity limitations."],
-  ["September 2024–present", "Machine Learning for AGN Ionization Cone Detection", "UTSA · San Antonio, Texas", "Developing U-Net models and a modular Python framework for synthetic JWST images, augmentation, training, evaluation, and inference. Applying models to NIRCam and MIRI observations to investigate generalization, and proposed CLOUDY emission modeling to improve synthetic-image realism."],
+  ["September 2024–present", "Machine Learning for AGN Ionization Cone Detection", "UTSA · San Antonio, Texas", "Developing U-Net models and Python workflows for synthetic AGN imaging, training and evaluation. Testing projected cone recovery in controlled gas simulations and comparing synthetic morphology with Hubble [O III] images of NGC 1068 and Circinus."],
   ["September 2024–present", "AGN Torus and Polar Wind Modeling", "UTSA · San Antonio, Texas", "Modeling infrared dust emission with FortesFit, CAT3D, CAT3D-Wind, and CLUMPY. Using forward modeling and image deconvolution to investigate dust geometry and polar emission, and comparing model predictions with JWST observations."],
 ];
 
@@ -94,7 +94,7 @@ export default function CVPage() {
             <div className="mt-6 rounded-2xl border border-white/10 bg-white/[.035] p-6">
               <h2 className="text-sm font-bold text-cyan-300">Software & programs</h2>
               <ul className="mt-4 space-y-4 leading-7 text-slate-300">
-                <li><a href="https://github.com/2xwlll/IonizationCone-Automation" target="_blank" rel="noreferrer" className="font-bold text-cyan-200 hover:text-white">Ionization Cone Automation Pipeline ↗</a><p>Synthetic AGN imaging, augmentation, U-Net training, inference, and evaluation for reproducible JWST experiments.</p></li>
+                <li><a href="https://github.com/2xwlll/IonizationCone-Automation" target="_blank" rel="noreferrer" className="font-bold text-cyan-200 hover:text-white">Ionization Cone Automation Pipeline ↗</a><p>Synthetic AGN imaging, U-Net segmentation and projected geometry recovery, including JWST NIRCam and Hubble imaging workflows.</p></li>
                 <li><a href="https://github.com/2xwlll/SPICESsense" target="_blank" rel="noreferrer" className="font-bold text-cyan-200 hover:text-white">Honors College Event Analyzer ↗</a><p>Attendance statistics and visualizations using event categories, SPICES themes, and keyword relationships.</p></li>
                 <li><Link href="/research/seti" className="font-bold text-cyan-200 hover:text-white">Mid-resolution technosignature search →</Link><p>SETIcore-based detection, injection recovery, and ON/OFF candidate assessment in archival galaxy-field observations.</p></li>
               </ul>

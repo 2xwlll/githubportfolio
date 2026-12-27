@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-24",
+    "topic": "Active galactic nuclei",
+    "title": "Can a better mask give a worse angle?",
+    "summary": "I softened the edges of simulated cones while keeping their geometry and total light fixed. Retraining improved pixel overlap, but mean opening error rose by 2.13°. When I supplied the true nucleus location, the error fell to 2.54°.",
+    "link": {
+      "label": "Measure the cones and inspect the results",
+      "url": "/observatory/cones/angles"
+    }
+  },
+  {
+    "date": "2026-12-24",
     "topic": "Radio astronomy",
     "title": "What can a mid-resolution search recover?",
     "summary": "I completed a processing pass on archival galaxy-field observations and tested how signal placement and processing affect recovery. The catalogue retains 4,038 family records, with time-coverage gaps and unresolved candidate structure preserved for follow-up.",

@@ -4,6 +4,18 @@ The public entry point is `/observatory`, linked by Professor Ribbit’s small *
 
 The homepage does not import the lab clients or their data. Each client fetches its prepared example only after its own page opens. No live model service, user upload, account, or external API key is required.
 
+## Simulated cone angles
+
+`/observatory/cones/angles` uses the first six nonblank scenes in the December 24 angular-fade run. The route imports `src/content/cone-fade.json` with the paired gas images, reference and prediction overlays, and fitted angles. The white rays use the supplied nucleus and axis. The cyan dot uses the model's estimated nucleus. Both model fits use the softened input, even when the visitor switches to the sharp image for a hint.
+
+Regenerate the snapshot with the research environment and the original run directory:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 /path/to/IonizationCone-Automation/venv/bin/python scripts/prepare_cone_fade.py /path/to/IonizationCone-Automation/results/simple_geometry/2026-12-24_angular_fade_cpu_v1
+```
+
+The export checks scene IDs, mask IoU and opening errors against the saved measurements. The results table uses the full test report (`test_report.json`), with the center substitution from `readout_audit.json`. The six examples illustrate individual fits.
+
 ## Cone example
 
 - `public/labs/cones/ngc1068.json`: matched 128 × 128 input, model mask, classical mask, source identities, and preparation notes.

@@ -11,7 +11,7 @@ export default function About() {
           <p className="mt-4 max-w-lg leading-7 text-slate-300">
             I study physics at UT San Antonio and minor in mathematics and astrophysics.
             I research active galaxies in the MAE Research Group with my advisor, <a href={researchAdvisor.href} className="text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">Dr. {researchAdvisor.name}</a>.
-            I plan to test my ionization cone model on more galaxies from the GATOS sample.
+            I study how the shape of glowing gas affects measurements of ionization cones.
           </p>
           <Link href="/about" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">
             Full bio

@@ -9,7 +9,7 @@ const projects = [
     image: "/images/research/ngc1068_prediction.png",
     tag: "Research software",
     language: "Python",
-    update: "Testing JWST NIRCam and MIRI observations; proposed CLOUDY emission modeling to improve synthetic images.",
+    update: "I’m testing how fading gas affects the recovered opening angle, starting with paired simulations of the same cone.",
     href: "https://github.com/2xwlll/IonizationCone-Automation",
   },
   {
