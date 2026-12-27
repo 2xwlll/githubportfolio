@@ -6,6 +6,7 @@ import Contact from "@/components/home/Contact";
 import Navbar from "@/components/Navbar";
 import { getResearchTopic, researchTopics } from "@/lib/research";
 import ResearchFigure from "@/components/ResearchFigure";
+import SetiResults from "@/components/SetiResults";
 
 type Props = { params: Promise<{ topic: string }> };
 
@@ -30,7 +31,7 @@ export default async function ResearchTopicPage({ params }: Props) {
 
   const { featuredResult } = item;
   const featuredResources = item.resources?.filter((resource) => resource.featured) ?? [];
-  const additionalResources = item.resources?.filter((resource) => !resource.featured) ?? [];
+  const additionalResources = item.slug === "seti" ? item.resources ?? [] : item.resources?.filter((resource) => !resource.featured) ?? [];
 
   return <main className="min-h-screen bg-slate-950 text-slate-100">
     <Navbar />
@@ -47,7 +48,9 @@ export default async function ResearchTopicPage({ params }: Props) {
         </div>
       </header>
 
-      {featuredResult && (
+      {item.slug === "seti" && <SetiResults />}
+
+      {featuredResult && item.slug !== "seti" && (
         <section aria-labelledby="featured-result-title" className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid gap-5 rounded-2xl border border-cyan-200/25 bg-slate-900/80 p-5 sm:p-7 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center">
             <div>
