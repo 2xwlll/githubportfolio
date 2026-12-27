@@ -150,11 +150,6 @@
   to { transform: scale(1.08) translate3d(1%, 1%, 0); }
 }
 
-@keyframes changing-words {
-  from { opacity: 0; transform: translateY(0.2em); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes copy-reveal {
   from { opacity: 0; transform: translateY(1.25rem); }
   to { opacity: 1; transform: translateY(0); }
@@ -182,10 +177,6 @@
 @keyframes status-glow {
   0%, 100% { box-shadow: 0 0 0 0 rgb(103 232 249 / 0); }
   50% { box-shadow: 0 0 0 0.32rem rgb(103 232 249 / 0.09); }
-}
-
-.identity-line {
-  animation: changing-words 400ms ease-out both;
 }
 
 #top strong {

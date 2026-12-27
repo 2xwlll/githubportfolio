@@ -20,7 +20,7 @@ export default function ResearchTimeline() {
   return (
     <div className="min-w-0">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h3 id="research-timeline-title" className="text-sm font-bold text-slate-100">Academic timeline</h3>
+        <h2 id="research-timeline-title" className="text-2xl font-bold text-slate-100">Academic timeline</h2>
         <p className="text-xs text-slate-400">Scroll sideways to browse</p>
       </div>
       <div
@@ -33,7 +33,7 @@ export default function ResearchTimeline() {
           {milestones.map(({ date, title, detail, links }) => (
             <li key={title} className="w-48 shrink-0 snap-start rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3">
               {date && <p className="text-xs font-semibold text-cyan-200">{date}</p>}
-              <h4 className="mt-1 text-sm font-bold text-white">{title}</h4>
+              <h3 className="mt-1 text-sm font-bold text-white">{title}</h3>
               <p className="mt-1 text-sm leading-5 text-slate-400">{detail}</p>
               {links?.map((link) => <a key={link.href} href={link.href} className="flex min-h-8 w-fit items-center text-sm font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">{link.label}</a>)}
             </li>

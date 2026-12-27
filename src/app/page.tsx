@@ -46,8 +46,8 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageStructuredData).replace(/</g, "\\u003c") }} />
       <Navbar />
       <Hero />
+      <ResearchShowcase featuredOnly />
       <About />
-      <ResearchShowcase showNotebookLink />
       <Projects />
       <CV />
       <BeyondTheLab />

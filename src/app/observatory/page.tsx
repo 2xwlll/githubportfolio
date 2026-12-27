@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import scenes from "@/content/cone-fade.json";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import FrogGuide from "@/components/labs/FrogGuide";
@@ -9,23 +11,64 @@ export const metadata: Metadata = {
   alternates: { canonical: "/observatory" },
 };
 
+const experiments = [
+  {
+    title: "Guess the opening",
+    description: "Adjust the rays to measure a simulated cone. How close can you get to the true angle?",
+    href: "/observatory/cones/angles",
+    image: scenes[1].soft,
+    alt: "Simulated bicone with softly fading gas",
+  },
+  {
+    title: "Find the cone",
+    description: "Trace glowing gas in a Hubble image of NGC 1068 and compare your outline with a model.",
+    href: "/observatory/cones",
+    image: "/labs/cones/ngc1068.webp",
+    alt: "Hubble [O III] emission in NGC 1068",
+  },
+  {
+    title: "Find Voyager",
+    waterfall: true,
+    description: "Pick out the spacecraft’s radio signal and see what changes when you zoom in.",
+    href: "/observatory/voyager",
+    image: "/images/research/voyager-mid.webp",
+    alt: "Voyager 1 radio power in a mid-resolution observation",
+  },
+  {
+    title: "ASCII black hole",
+    description: "Turn light into characters, swirl the disk and copy your artwork as text.",
+    href: "/observatory/ascii",
+    image: "/images/general/black-hole-poster.webp",
+    alt: "A glowing disk around a black hole",
+  },
+];
+
 export default function ObservatoryPage() {
-  return <main className="min-h-screen bg-slate-950 px-5 pb-24 pt-32 text-slate-100 sm:px-8"><Navbar /><div className="mx-auto max-w-5xl">
-    <Link href="/" className="text-sm font-bold text-cyan-200">Back to the main site</Link>
-    <p className="mt-10 text-xs font-bold uppercase tracking-[.24em] text-cyan-300">The observatory after hours</p>
-    <h1 className="mt-4 text-5xl font-black tracking-tight text-white sm:text-7xl">A little curiosity goes a long way.</h1>
-    <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">You found the night shift. Explore telescope data and simulated galaxies with a very enthusiastic frog.</p>
-    <div className="mt-10"><FrogGuide>I’m Professor Ribbit. My telescope is small; my questions are not. Pick an experiment, make your own prediction, then inspect the evidence.</FrogGuide></div>
-    <div className="mt-10 grid gap-6 md:grid-cols-3">
-      <Link href="/observatory/voyager" className="group rounded-3xl border border-white/10 bg-slate-900/70 flex flex-col p-6 transition hover:border-cyan-200/50 hover:bg-slate-900"><p className="text-sm font-bold text-cyan-300">Radio astronomy</p><h2 className="mt-4 text-3xl font-extrabold text-white">Find Voyager.</h2><p className="mt-5 leading-8 text-slate-400">Find a spacecraft’s radio carrier in telescope observations. Explore what fine and mid-resolution data let you see.</p><span className="mt-auto pt-7 text-sm font-bold text-cyan-200">Enter the signal lab</span></Link>
-      <Link href="/observatory/cones" className="group rounded-3xl border border-white/10 bg-slate-900/70 flex flex-col p-6 transition hover:border-cyan-200/50 hover:bg-slate-900"><p className="text-sm font-bold text-cyan-300">Astronomical imaging</p><h2 className="mt-4 text-3xl font-extrabold text-white">Find the cone.</h2><p className="mt-5 leading-8 text-slate-400">Trace an HST image, then compare your region with a U-Net prediction and published cone geometry projected onto the galaxy.</p><span className="mt-auto pt-7 text-sm font-bold text-cyan-200">Enter the cone lab</span></Link>
-      <Link href="/observatory/cones/angles" className="flex flex-col rounded-3xl border border-amber-200/25 bg-slate-900/70 p-6 transition hover:border-amber-200/60 hover:bg-slate-900">
-        <p className="text-sm font-bold text-amber-200">Synthetic galaxies</p>
-        <h2 className="mt-4 text-3xl font-extrabold text-white">Guess the opening.</h2>
-        <p className="mt-5 leading-8 text-slate-400">How wide is a cone with fading edges? Adjust the rays and compare your angle with two models.</p>
-        <span className="mt-auto pt-7 text-sm font-bold text-amber-200">Measure a cone</span>
-      </Link>
-    </div>
-    <p className="mt-10 text-sm leading-7 text-slate-500">These are guided explorations. Each lab includes its data source, display choices, and the limits of its comparison.</p>
-  </div></main>;
+  return (
+    <main className="min-h-screen bg-slate-950 px-5 pb-24 pt-24 text-slate-100 sm:px-8 sm:pt-32">
+      <Navbar />
+      <div className="mx-auto max-w-6xl">
+        <Link href="/" className="text-sm font-bold text-cyan-200">← Home</Link>
+        <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-6xl">After Hours Observatory</h1>
+        <div className="my-6">
+          <FrogGuide>Pick an experiment or play with light. I’ll help you along the way.</FrogGuide>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {experiments.map(experiment => (
+            <Link href={experiment.href} key={experiment.href} className="group flex flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-900/70 transition hover:border-cyan-200/60">
+              <div className="relative aspect-[912/560] bg-black">
+                <Image src={experiment.image} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" alt={experiment.alt}
+                  className={experiment.waterfall ? "object-cover" : "object-contain [image-rendering:pixelated]"} />
+              </div>
+              <div className="flex grow flex-col p-5 sm:p-6">
+                <h2 className="text-2xl font-extrabold text-white group-hover:text-cyan-200">{experiment.title}</h2>
+                <p className="mt-3 leading-7 text-slate-300">{experiment.description}</p>
+                <span className="mt-auto pt-5 text-sm font-bold text-cyan-200">{experiment.href === "/observatory/ascii" ? "Make ASCII art" : "Start experiment"} →</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
 }

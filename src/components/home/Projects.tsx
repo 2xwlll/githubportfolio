@@ -6,7 +6,7 @@ const projects = [
   {
     title: "Ionization Cone Automation",
     text: "The Python pipeline behind my AGN research. It generates training data, segments ionization cones, and measures the recovered geometry.",
-    image: "/images/research/ngc1068_prediction.png",
+    image: "/labs/cones/ngc1068.webp",
     tag: "Research software",
     language: "Python",
     update: "I’m testing how fading gas affects the recovered opening angle, starting with paired simulations of the same cone.",
@@ -15,7 +15,7 @@ const projects = [
   {
     title: "Mid-resolution technosignature search",
     text: "A radio search workflow combining SETIcore, independent reference calibration, and candidate assessment across telescope pointings.",
-    image: "/images/research/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_59046_81310_DIAG_VOYAGER-1_0015.rawspec.0002_waterfall.png",
+    image: "/images/research/voyager-mid.webp",
     tag: "Radio analysis",
     language: "Python · FITS",
     update: "Processed archival galaxy-field observations and tested recovery with Voyager and controlled injections; coverage and sensitivity limits remain.",
@@ -55,7 +55,7 @@ export default function Projects() {
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((project, index) => (
               <a href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noreferrer" : undefined} key={project.title} style={{ animationDelay: `${index * 140}ms` }} className="motion-card group animate-[fade-up_700ms_ease-out_both] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/65 transition hover:-translate-y-2 hover:border-cyan-300/50">
-                <div className="relative aspect-[16/10] overflow-hidden"><Image src={project.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" /></div>
+                <div className="relative aspect-[16/10] overflow-hidden bg-black"><Image src={project.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className={`transition duration-700 group-hover:scale-105 ${project.image.endsWith("ngc1068.webp") ? "object-contain [image-rendering:pixelated]" : "object-cover"}`} /></div>
                 <div className="p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-[.16em]"><span className="text-cyan-300">{project.tag}</span><span className="text-slate-500">{project.language}</span></div>
                   <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-white">{project.title}</h3>

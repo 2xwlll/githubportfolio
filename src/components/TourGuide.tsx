@@ -12,8 +12,8 @@ const tours = {
   ],
   research: [
     { target: "top", title: "Current questions", text: "My work concerns AGN morphology, physically informed machine learning, and radio technosignature searches." },
-    { target: "about", title: "Research context", text: "I work with the UTSA MAE Research Group and the Breakthrough Listen collaboration." },
     { target: "research", title: "Research areas", text: "Each card explains a scientific problem, methods, quantitative progress, limitations, and next steps." },
+    { target: "about", title: "Research context", text: "I work with the UTSA MAE Research Group and the Breakthrough Listen collaboration." },
     { target: "projects", title: "Reproducible code", text: "These repositories expose the working pipelines, notebooks, and experiments behind the summaries." },
     { target: "cv", title: "Preparation", text: "Review my research experience, outreach, and presentations, or download the November 2026 CV." },
     { target: "contact", title: "Questions and collaboration", text: "I welcome technical questions about the methods and conversations about research opportunities." },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import ResearchTimeline from "@/components/home/ResearchTimeline";
 import Contact from "@/components/home/Contact";
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function AboutPage() {
         <div className="grid gap-x-12 gap-y-5 md:grid-cols-2">
           {chapters.map(([title, text], index) => <article key={title} className="border-t border-white/10 py-7"><p className="text-xs font-black text-cyan-300">0{index + 1}</p><h2 className="mt-4 text-2xl font-extrabold text-white">{title}</h2><p className="mt-4 leading-7 text-slate-400">{text}</p></article>)}
         </div>
+        <div className="mt-10"><ResearchTimeline /></div>
         <div className="mt-12 flex flex-wrap gap-3">
           <Link href="/research" className="rounded-full bg-cyan-300 px-6 py-3.5 text-sm font-bold text-slate-950">Explore my research →</Link>
           <Link href="/cv" className="rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold text-white">View my CV</Link>

@@ -15,8 +15,8 @@ const links = [
 ] as const;
 
 const scrollSections = [
-  ["about", "about"],
   ["research", "research"],
+  ["about", "about"],
   ["projects", "projects"],
   ["cv", "cv"],
   ["philosophy", "philosophy"],

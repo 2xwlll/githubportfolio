@@ -1,62 +1,93 @@
 import Image from "next/image";
 import Link from "next/link";
-import { researchTopics } from "@/lib/research";
+import { researchTopics, type ResearchTopic } from "@/lib/research";
 
-export default function ResearchShowcase({ showNotebookLink = false }: { showNotebookLink?: boolean }) {
+function ResearchCard({ topic }: { topic: ResearchTopic }) {
+  const { slug, title, image, imageAlt, caption, featuredResult, resources } = topic;
+  const isCone = slug === "agn";
+  const challenge = resources?.find(resource => resource.href === "/observatory/cones/angles");
+  const cardLinks = resources?.filter(resource => resource.cardLabel && resource !== challenge) ?? [];
+  const titleId = `research-card-${slug}`;
+
   return (
-    <section id="research" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Research topics</h2>
-          {showNotebookLink && (
-            <div className="flex shrink-0 flex-wrap items-center gap-x-5">
-              <Link href="/research#research-notebook" prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-300 underline decoration-white/30 underline-offset-4 transition hover:text-white">
-                Research notebook
-              </Link>
-              <Link href="/research" className="inline-flex min-h-11 items-center text-sm font-bold text-cyan-200 transition hover:text-white">All research →</Link>
+    <article className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70 transition hover:border-cyan-300/50">
+      <Link href={`/research/${slug}`} aria-labelledby={titleId} className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-200">
+        <figure className="bg-black">
+          <div className="relative aspect-[912/560]">
+            <Image src={image} alt={imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw"
+              className={isCone ? "object-contain [image-rendering:pixelated]" : "object-cover"} />
+          </div>
+          {caption && <figcaption className="px-4 py-2 text-center text-xs leading-5 text-slate-300">{caption}</figcaption>}
+        </figure>
+        <div className="px-6 pt-6 sm:px-8 sm:pt-8">
+          <p className="text-sm font-bold text-cyan-300">{isCone ? title : slug === "seti" ? "Radio astronomy · SETI" : topic.status}</p>
+          <div className="mt-2 flex items-baseline justify-between gap-3">
+            <h3 id={titleId} className="text-2xl font-extrabold tracking-tight text-white transition group-hover:text-cyan-200 sm:text-3xl">
+              {isCone ? featuredResult?.title : title}
+            </h3>
+            <span aria-hidden="true" className="text-xl font-bold text-cyan-200">→</span>
+          </div>
+        </div>
+      </Link>
+      <div className="grow px-6 pb-6 sm:px-8 sm:pb-8">
+        {challenge && (
+          <Link href={challenge.href} prefetch={false} className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-amber-200 px-4 text-sm font-bold text-slate-950 hover:bg-amber-100">
+            {challenge.cardLabel} →
+          </Link>
+        )}
+        <p className="mt-3 max-w-prose leading-7 text-slate-300">{isCone ? featuredResult?.summary : topic.summary}</p>
+        <dl className="mt-6 grid grid-cols-2 gap-3">
+          {(isCone && featuredResult ? featuredResult.measurements : topic.stats.slice(0, 2)).map(stat => (
+            <div key={stat.label} className="flex flex-col justify-between gap-1 border-t border-white/15 pt-3">
+              <dt className="text-xs leading-5 text-slate-400 sm:text-sm">{stat.label}</dt>
+              <dd className="text-base font-black tabular-nums text-cyan-200 sm:text-xl">{stat.value}</dd>
             </div>
-          )}
+          ))}
+        </dl>
+      </div>
+      {cardLinks.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/10 px-6 py-3 sm:px-8">
+          {cardLinks.map(resource => (
+            <a key={resource.href} href={resource.href}
+              className={`inline-flex min-h-11 items-center text-sm font-bold transition hover:text-white ${resource.href.startsWith("/observatory/") ? "text-amber-200" : "text-cyan-200"}`}>
+              {resource.cardLabel} {resource.href.startsWith("/observatory/") && <span aria-hidden="true" className="ml-1">→</span>}
+            </a>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function ResearchShowcase({ featuredOnly = false }: { featuredOnly?: boolean }) {
+  const topics = researchTopics.filter(topic => featuredOnly ? topic.slug === "agn" || topic.slug === "seti" : topic.status !== "Future direction");
+  const future = researchTopics.filter(topic => topic.status === "Future direction");
+
+  return (
+    <section id="research" className="scroll-mt-8 py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">{featuredOnly ? "Selected research" : "Research topics"}</h2>
+          <div className="flex flex-wrap items-center gap-x-5 text-sm font-bold">
+            <Link href="/observatory" prefetch={false} className="inline-flex min-h-11 items-center text-amber-200 hover:text-white">Try an experiment →</Link>
+            <Link href="/research#research-notebook" prefetch={false} className="inline-flex min-h-11 items-center text-slate-300 hover:text-white">Research notebook</Link>
+            {featuredOnly && <Link href="/research" className="inline-flex min-h-11 items-center text-cyan-200 hover:text-white">All research →</Link>}
+          </div>
         </div>
         <div className="grid gap-6 lg:grid-cols-2">
-          {researchTopics.map((item) => {
-            const cardLinks = item.resources?.filter((resource) => resource.cardLabel) ?? [];
-            const titleId = `research-card-${item.slug}`;
-
-            return (
-              <article key={item.slug} className={`motion-card flex flex-col overflow-hidden rounded-3xl border bg-slate-900/70 transition hover:-translate-y-1 hover:border-cyan-300/50 ${item.status === "Future direction" ? "border-dashed border-white/20" : "border-white/10"}`}>
-                <Link href={`/research/${item.slug}`} aria-labelledby={titleId} className="group block grow focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-200">
-                  <div className="relative aspect-[16/8] overflow-hidden">
-                    <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-slate-950/75 px-3 py-1.5 text-xs font-bold text-cyan-100 backdrop-blur">{item.status}</span>
-                  </div>
-                  <div className="p-6 sm:p-8">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 id={titleId} className="text-3xl font-extrabold tracking-tight text-white transition group-hover:text-cyan-200">{item.title}</h3>
-                      <span aria-hidden="true" className="text-xl font-bold text-cyan-200">→</span>
-                    </div>
-                    <p className="mt-3 max-w-prose leading-7 text-slate-300">{item.summary}</p>
-                    <div className="mt-7">
-                      {item.validation && <p className="mb-2 text-xs font-semibold text-slate-300">{item.validation.label}</p>}
-                      <div className="grid grid-cols-3 gap-2">
-                        {item.stats.map((stat) => <div key={stat.label} className="rounded-xl border border-white/10 bg-slate-950/65 p-3 sm:p-4"><p className="text-lg font-black text-cyan-200 sm:text-xl">{stat.value}</p><p className="mt-1 text-[11px] leading-4 text-slate-400 sm:text-xs">{stat.label}</p></div>)}
-                      </div>
-                      {item.validation && <p className="mt-3 text-sm leading-6 text-slate-300">{item.validation.observation}</p>}
-                    </div>
-                  </div>
-                </Link>
-                {cardLinks.length > 0 && (
-                  <div className="flex flex-wrap gap-x-5 border-t border-white/10 px-6 py-1 sm:px-8">
-                    {cardLinks.map((resource) => (
-                      <a key={resource.href} href={resource.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 transition hover:text-white">
-                        {resource.cardLabel}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </article>
-            );
-          })}
+          {topics.map(topic => <ResearchCard key={topic.slug} topic={topic} />)}
         </div>
+        {!featuredOnly && (
+          <section className="mt-12 border-t border-white/10 pt-8">
+            <h2 className="text-2xl font-bold text-white">Future interests</h2>
+            {future.map(topic => (
+              <Link key={topic.slug} href={`/research/${topic.slug}`} className="mt-5 block max-w-3xl">
+                <h3 className="text-xl font-bold text-cyan-200 hover:text-white">{topic.title} →</h3>
+                <p className="mt-2 leading-7 text-slate-300">{topic.summary}</p>
+              </Link>
+            ))}
+          </section>
+        )}
       </div>
     </section>
   );

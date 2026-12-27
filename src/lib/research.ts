@@ -12,10 +12,10 @@ export type ResearchTopic = {
   introduction: string;
   image: string;
   imageAlt: string;
+  caption?: string;
   status: string;
   stats: { value: string; label: string }[];
   featuredResult?: { title: string; summary: string; measurements: { value: string; label: string }[] };
-  validation?: { label: string; observation: string };
   questions: string[];
   methods: string[];
   progress: string[];
@@ -40,26 +40,19 @@ export const researchTopics: ResearchTopic[] = [
     whyItMatters: "Ionization cones trace where radiation from an accreting supermassive black hole escapes. Their shape and extent can reveal how the nucleus is obscured and how its radiation affects gas in the host galaxy.",
     challenge: "Clumpy gas, projection effects, galaxy light, and noise obscure cone boundaries. Manual tracing and model fitting are hard to apply consistently across large samples.",
     introduction: "I simulate cones with known geometry and change one feature of the light at a time. A U-Net predicts the footprint and nucleus location. I use both predictions to estimate the projected axis, full opening and extent.",
-    image: "/images/research/ngc1068_prediction.png",
-    imageAlt: "Model prediction for the active galaxy NGC 1068",
+    image: "/labs/cones/ngc1068.webp",
+    caption: "NGC 1068 · Hubble [O III] emission",
+    imageAlt: "Hubble [O III] emission in NGC 1068 with the central region masked",
     status: "Active research",
     featuredResult: {
-      title: "What happens when the edges fade?",
-      summary: "In a December 2026 synthetic test, retraining on gas with softer edges improved pixel overlap but increased the error in the full projected opening. Both models saw the same 205 scenes with cones.",
+      title: "Can a better mask give a worse angle?",
+      summary: "On 205 simulated scenes with fading gas, retraining improved pixel overlap but increased the error in the full projected opening angle.",
       measurements: [
         { value: "0.769 → 0.879", label: "Mean mask overlap (IoU)" },
         { value: "9.00° → 11.13°", label: "Mean absolute opening error" },
       ],
     },
-    stats: [
-      { value: "205", label: "scenes with cones" },
-      { value: "0.879", label: "mean mask overlap (IoU)" },
-      { value: "11.13°", label: "mean absolute opening error" },
-    ],
-    validation: {
-      label: "Synthetic test · Retrained model on soft gas",
-      observation: "Retraining improved pixel overlap but increased opening error from 9.00° to 11.13°.",
-    },
+    stats: [],
     questions: [
       "How reliably can ionization cones be identified across large, heterogeneous samples?",
       "What can cone geometry reveal about obscuration and the orientation of an AGN?",
@@ -100,12 +93,13 @@ export const researchTopics: ResearchTopic[] = [
     shortTitle: "SETI",
     title: "Searching for technosignatures in mid-resolution radio data",
     eyebrow: "Radio astronomy · nearby galaxies · signal recovery",
-    summary: "What might we find in an overlooked view of the radio sky? I searched archival Breakthrough Listen observations toward nearby galaxies for drifting radio signals.",
+    summary: "I searched Breakthrough Listen observations of nearby galaxies for drifting radio signals. I used Voyager 1 and simulated signals to test what the search could recover.",
     whyItMatters: "A radio search is only as useful as the signals it can find. Mid-resolution data give us a faster view of the sky, with wider frequency channels.",
     challenge: "Those wide channels can hide a signal’s drift. I use known signals, controlled injections, and reference pointings to see what survives the search.",
     introduction: "This project grew from my 2026 Breakthrough Listen REU at UC Berkeley. I adapted a search for steady radio signals and checked the features around each candidate.",
-    image: "/images/research/spliced_blc00010203040506o7o0111213141516o7o021222324252627_guppi_59046_81310_DIAG_VOYAGER-1_0015.rawspec.0002_waterfall.png",
-    imageAlt: "Radio waterfall plot of a Voyager 1 observation",
+    image: "/images/research/voyager-mid.webp",
+    caption: "Voyager 1 · Mid-resolution radio power, 8419.46–8419.62 MHz",
+    imageAlt: "Voyager 1 radio power over time, with frequency increasing to the right",
     status: "Search processing complete · 2026",
     featuredResult: {
       title: "Testing what the search can recover",
