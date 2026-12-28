@@ -10,7 +10,7 @@ export default function About() {
         <div>
           <div className="flex max-w-lg items-center justify-between gap-4">
             <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">About me</h2>
-            <AsciiAccent subject="planet" />
+            <AsciiAccent subject="telescope" />
           </div>
           <p className="mt-4 max-w-lg leading-7 text-slate-300">
             I study physics at UT San Antonio and minor in mathematics and astrophysics.

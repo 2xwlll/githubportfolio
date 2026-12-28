@@ -13,9 +13,7 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_20%,rgba(34,211,238,.18),transparent_32%),linear-gradient(0deg,#020617_0%,transparent_38%)]" />
       <div aria-hidden="true" className="hero-orbit hero-orbit-one"><span /></div>
       <div aria-hidden="true" className="hero-orbit hero-orbit-two"><span /></div>
-      <AsciiAccent subject="satellite" className="absolute right-[9%] top-[16%] hidden text-sm lg:flex" />
       <AsciiAccent subject="comet" className="absolute right-[13%] top-[68%] hidden text-sm lg:flex" />
-      <AsciiAccent subject="stars" className="absolute right-[38%] top-[16%] hidden opacity-75 lg:flex" />
       <div className="mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 sm:pb-24">
         <div className="max-w-3xl">
           <Image src="/images/profile/current_headshot.jpg" alt="William Eric Olson" width={1000} height={1500} sizes="(min-width: 640px) 144px, 120px" priority className="mb-7 mt-5 h-[120px] w-[120px] rounded-[2rem] border-2 border-cyan-100/50 object-cover object-[center_26%] shadow-2xl shadow-cyan-950/50 sm:h-36 sm:w-36" />
