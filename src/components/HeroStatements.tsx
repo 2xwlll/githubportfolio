@@ -6,7 +6,7 @@ import { ChevronRight, Pause, Play } from "lucide-react";
 const statements = [
   <>I create <strong>synthetic filter images</strong> for Hubble and JWST to train CNNs.</>,
   <>I’m expanding the <strong>Cosmic Haystack</strong> search with mid-resolution radio data.</>,
-  <>I measure the <strong>opening angles</strong> of ionization cones in active galaxies.</>,
+  <>I test how accurately we can measure the <strong>opening angles</strong> of ionization cones.</>,
   <>I lead <strong>independent outreach</strong> to help high school students get started in STEM research.</>,
   <>I test radio searches with <strong>Voyager 1</strong> and simulated signals.</>,
   <>I coach <strong>student sprinters</strong> on starts and acceleration.</>,

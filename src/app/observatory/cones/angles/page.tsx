@@ -57,7 +57,7 @@ export default function ConeAnglesPage() {
             <summary className="cursor-pointer font-bold text-cyan-200">How the experiment works</summary>
             <div className="mt-4 max-w-3xl space-y-4 text-sm leading-7 text-slate-300">
               <p>Each pair shares the same filaments, total flux and projected opening. A raised cosine fades the gas across 8° on either side of each boundary. The reference covers the prescribed sector out to R90, the radius containing 90% of the sharp image’s flux.</p>
-              <p>Both models use a 0.5 mask threshold. The fitter measures the full angle between the sides in the image plane. With the retrained mask and the true nucleus heatmap, mean opening error fell from 11.13° to 2.54° on soft gas. This diagnostic uses information available in the simulation.</p>
+              <p>Both models use a 0.5 mask threshold. The fitter measures the full angle between the sides in the image plane. With the retrained mask and the reference nucleus heatmap, mean opening error fell from 11.13° to 2.54° on soft gas. The fitter estimates the center from that heatmap. This diagnostic uses information available in the simulation.</p>
               <p>The game uses the first six positive scenes from the December 24, 2026 test (seed 20261224). The test also included 51 blank scenes. Both models recovered every lobe count on both inputs. This pilot used one training initialization, zero background and no noise.</p>
               <p>The display uses the same asinh stretch for both images. The original U-Net trained on sharp sides and the retrained U-Net trained on softened sides. Both used 640 training scenes and 160 validation scenes.</p>
             </div>
@@ -65,6 +65,7 @@ export default function ConeAnglesPage() {
           <div className="mt-7 flex flex-wrap gap-5 font-bold text-cyan-200">
             <Link href="/observatory/cones">Trace NGC 1068 with Hubble data →</Link>
             <Link href="/research/agn">Explore the AGN research →</Link>
+            <Link href="/research/agn/gallery">View the image gallery →</Link>
           </div>
         </section>
       </div>

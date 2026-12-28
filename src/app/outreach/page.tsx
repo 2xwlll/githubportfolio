@@ -24,6 +24,10 @@ export default function OutreachPage() {
         </div>
       </header>
       <section aria-label="Outreach experience" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <Link href="/research/agn/gallery" className="mb-10 block border-l-2 border-cyan-300 pl-5 hover:text-cyan-200">
+          <h2 className="text-2xl font-bold">Ionization cones in active galaxies →</h2>
+          <p className="mt-2 max-w-2xl leading-7 text-slate-300">Explore 15 images from Hubble, JWST and my simulations. Each includes a caption, a downloadable PNG and notes on how I displayed the data.</p>
+        </Link>
         <AsciiAccent subject="rocket" divider />
         <div>
           {outreach.map((item) => (

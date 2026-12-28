@@ -17,6 +17,7 @@ export default function ConeLabPage() {
         <p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-300">Professor Ribbit’s image lab</p>
         <h1 className="mt-4 text-5xl font-black tracking-tight text-white sm:text-6xl">Find the cone.</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">Can you trace the extended structure around an active galactic nucleus? Make your own mark, then compare it with a U-Net prediction and published cone geometry mapped to the same HST image.</p>
+        <Link href="/research/agn" className="mr-6 mt-4 inline-flex min-h-11 items-center text-sm font-bold text-cyan-200">Read the cone research →</Link>
         <Link href="/observatory/cones/angles" className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-amber-200">Try the simulated angle challenge →</Link>
       </div>
       <LabAsciiArt subject="cone" />

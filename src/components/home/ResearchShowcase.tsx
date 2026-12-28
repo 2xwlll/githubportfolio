@@ -16,7 +16,7 @@ function ResearchCard({ topic }: { topic: ResearchTopic }) {
         <figure className="bg-black">
           <div className="relative aspect-[912/560]">
             <Image src={image} alt={imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw"
-              className={isCone ? "object-contain [image-rendering:pixelated]" : "object-cover"} />
+              className={isCone ? "object-contain" : "object-cover"} />
           </div>
           {caption && <figcaption className="px-4 py-2 text-center text-xs leading-5 text-slate-300">{caption}</figcaption>}
         </figure>

@@ -1,0 +1,167 @@
+[
+  {
+    "title": "NGC 1068 in oxygen light",
+    "kind": "HST observation",
+    "caption": "A bright core gives way to narrow strands of glowing gas toward the northeast. The faint extension is easier to see when the bright center is compressed.",
+    "alt": "Bright central emission and a spray of faint filaments to the upper left.",
+    "changes": "Plotted the signed line map on a 10-arcsecond square, with the original sky orientation. The 99.7th percentile in the 0.4–5 arcsecond annulus sets the bright limit. The asinh stretch reveals faint structure beside the bright core. Negative and invalid pixels appear black. Added a title and angular scale below the image. Each galaxy has its own stretch.",
+    "src": "/images/research/agn/01_ngc1068_oxygen.png",
+    "width": 1920,
+    "height": 2280,
+    "id": "ngc1068-oxygen"
+  },
+  {
+    "title": "NGC 3227 in oxygen light",
+    "kind": "HST observation",
+    "caption": "The glowing gas spreads across a broad region on one side of the nucleus. A single image shows where gas emits light, while spectra help constrain its motion.",
+    "alt": "A broad, irregular fan of optical emission near the center of NGC 3227.",
+    "changes": "Plotted the signed line map on a 10-arcsecond square, with the original sky orientation. The 99.7th percentile in the 0.4–5 arcsecond annulus sets the bright limit. The asinh stretch reveals faint structure beside the bright core. Negative and invalid pixels appear black. Added a title and angular scale below the image. Each galaxy has its own stretch.",
+    "src": "/images/research/agn/02_ngc3227_oxygen.png",
+    "width": 1920,
+    "height": 2280,
+    "id": "ngc3227-oxygen"
+  },
+  {
+    "title": "NGC 6300 in oxygen light",
+    "kind": "HST observation",
+    "caption": "A compact patch of bright gas stands out against much fainter emission. In the experiment, changing the radius of the measurement changed the apparent direction of the gas.",
+    "alt": "A compact, asymmetric bright patch surrounded by faint optical residuals.",
+    "changes": "Plotted the signed line map on a 10-arcsecond square, with the original sky orientation. The 99.7th percentile in the 0.4–5 arcsecond annulus sets the bright limit. The asinh stretch reveals faint structure beside the bright core. Negative and invalid pixels appear black. Added a title and angular scale below the image. Each galaxy has its own stretch.",
+    "src": "/images/research/agn/03_ngc6300_oxygen.png",
+    "width": 1920,
+    "height": 2280,
+    "id": "ngc6300-oxygen"
+  },
+  {
+    "title": "The inner cone of Circinus",
+    "kind": "HST observation",
+    "caption": "A bright V opens toward the northwest. The opposite side is much fainter in the inner region. Dust and the distribution of gas can both affect which parts are visible.",
+    "alt": "A luminous fan extending toward the upper right of the Circinus nucleus.",
+    "changes": "Used the experiment’s F502N minus 0.025311560 × F547M subtraction on the original 0.1-arcsecond grid. Centered an 8-arcsecond square on the adopted maser position to show the inner cone. Used an asinh stretch up to the 99.7th percentile of the 91 × 91 working cutout, with negative and invalid values black. The title and bar give the orientation and angular scale. The nucleus registration is approximate.",
+    "src": "/images/research/agn/04_circinus_inner_cone.png",
+    "width": 1920,
+    "height": 2280,
+    "id": "circinus-inner-cone"
+  },
+  {
+    "title": "NGC 1068 in infrared light",
+    "kind": "JWST observation",
+    "caption": "The same galaxy as the first image, seen through a narrow infrared filter. This view includes both hydrogen Paschen-alpha emission and continuum light. The small black patch at the center marks missing data.",
+    "alt": "Bright infrared nucleus surrounded by diffuse, irregular filaments in NGC 1068.",
+    "changes": "Plotted the full 256 × 256 science cutout with its native orientation. Used the 99.8th percentile of valid pixels and an asinh stretch to show faint structure around the nucleus. Values below zero and invalid pixels appear black. Added the title and scale bar. The optical and infrared portraits have different fields, orientations and brightness scales.",
+    "src": "/images/research/agn/05_ngc1068_infrared.png",
+    "width": 1920,
+    "height": 2280,
+    "id": "ngc1068-infrared"
+  },
+  {
+    "title": "Where are the cone edges?",
+    "kind": "HST comparison",
+    "caption": "The upper row traces bright optical emission in three galaxies. The lower row shows the directions allowed by published models. In NGC 3227 the sightline lies inside the modeled cone, so the projection allows every sky direction.",
+    "alt": "Three Hubble images with measured sectors above and published geometric constraints below.",
+    "changes": "Copied the original PNG byte for byte. The original overlays distinguish image-derived sectors from literature constraints. The gold circle marks the comparison aperture, and the dashed line for NGC 6300 marks a molecular outflow axis.",
+    "src": "/images/research/agn/06_three_galaxies.png",
+    "width": 2728,
+    "height": 1980,
+    "id": "three-galaxies"
+  },
+  {
+    "title": "Two cones of light",
+    "kind": "Simulation",
+    "caption": "A simulated active nucleus illuminates gas in two opposite directions. Bright knots and curved filaments sit within a diffuse glow that fades with distance. The two lobes can look different even with the same opening angle.",
+    "alt": "Two opposed, tapered lobes of synthetic gas with bright knots and soft edges.",
+    "changes": "Selected validation scene 00747 for its clearly separated lobes. Verified the original 64 × 64 image, then sampled the same ±8° gas recipe at four times the linear resolution for display. The finer sampling shows the prescribed structures more clearly. Centered a 52-model-pixel field on the nucleus. The asinh stretch and 0–8 intensity range match the preview. Added a scale bar in original model pixels because there is no calibrated distance.",
+    "src": "/images/research/agn/07_bicone_fading_gas.png",
+    "width": 1920,
+    "height": 2280,
+    "id": "bicone-fading-gas"
+  },
+  {
+    "title": "How a sharp edge fades",
+    "kind": "Simulation",
+    "caption": "Each row follows one simulated geometry. First the outer arc fades, then the gas gains internal structure. The last three columns gradually soften the sides. The total light in each row stays fixed.",
+    "alt": "Four matched rows show uniform cones, radial fading and increasingly soft angular edges.",
+    "changes": "Copied the original PNG byte for byte. The source uses a common brightness stretch and fourfold visual sampling. Its 100 pc bars assume an illustrative 20 pc per original pixel.",
+    "src": "/images/research/agn/08_softening_boundaries.png",
+    "width": 3063,
+    "height": 1859,
+    "id": "softening-boundaries"
+  },
+  {
+    "title": "A closer look at asymmetry",
+    "kind": "HST and simulation",
+    "caption": "Compare NGC 1068 and Circinus with simulations at their published viewing angles. In the inner 40 parsecs of Circinus the opposite sector contains about 3% as much positive residual light as the near sector. The median simulated bicone gives 93%.",
+    "alt": "HST images beside one- and two-lobe simulations at matched angles, with a final boundary overlay.",
+    "changes": "Copied the original PNG byte for byte. The original panels use individual brightness stretches and dashed projected sides. The two Circinus rows reuse one synthetic pattern at different scales. The residuals can include other emission, and the instrument blur differs across images.",
+    "src": "/images/research/agn/09_matched_viewing_angles.png",
+    "width": 2358,
+    "height": 1922,
+    "id": "matched-viewing-angles"
+  },
+  {
+    "title": "Learning to trace fading gas",
+    "kind": "Model predictions",
+    "caption": "The model trained on uniform cones misses some of the fading gas. After retraining, the predicted area overlaps the reference more closely. The dashed outline uses the radius containing 90% of the clean modeled light.",
+    "alt": "A matched uniform and fading bicone followed by predictions from two training conditions.",
+    "changes": "Copied the original PNG byte for byte. The source uses a shared intensity stretch and overlays the two masks on the same input. The panel scores describe one example. The bottom averages use 205 fresh synthetic positives.",
+    "src": "/images/research/agn/10_fading_gas_recovery.png",
+    "width": 3225,
+    "height": 1240,
+    "id": "fading-gas-recovery"
+  },
+  {
+    "title": "When the sides grow faint",
+    "kind": "Model predictions",
+    "caption": "The two right columns show what the models recover from the same soft-edged gas. Across 205 scenes the overlap improved after retraining, while the mean opening-angle error rose from 9.00° to 11.13°. Locating the nucleus matters for the angle measurement.",
+    "alt": "A single cone and a bicone with sharp and soft sides and two sets of predicted outlines.",
+    "changes": "Copied the original PNG byte for byte. The original gold outline is the fixed sharp-sided reference. Cyan shows the predictions at a score threshold of 0.5. The displayed scene scores are individual examples.",
+    "src": "/images/research/agn/11_angular_recovery.png",
+    "width": 2160,
+    "height": 1188,
+    "id": "angular-recovery"
+  },
+  {
+    "title": "Building an optical observation",
+    "kind": "HST and simulation",
+    "caption": "The Hubble image at upper left provides context. The simulation combines gas emission with light from stars and the nucleus, then adds observing effects. The white shape marks the prescribed region the model should recover.",
+    "alt": "Six panels show real HST light, simulated gas and continuum, two combined images and a mask.",
+    "changes": "Copied the original PNG byte for byte. The original uses a separate intensity stretch for each brightness panel to show faint components. The reference mask is binary. The modeled scene is an illustrative F502N pilot.",
+    "src": "/images/research/agn/12_optical_components.png",
+    "width": 2040,
+    "height": 1360,
+    "id": "optical-components"
+  },
+  {
+    "title": "Hydrogen in the cone",
+    "kind": "Simulation",
+    "caption": "This model isolates one contribution to an infrared image. Ionized hydrogen emits Paschen-alpha light. The knots and diffuse regions show where this particular simulation places the emitting gas.",
+    "alt": "A simulated infrared gas distribution with bright knots extending on both sides of a central source.",
+    "changes": "Plotted the saved cone-associated Paschen-alpha component alone to reveal gas structure that continuum light can hide. Used the full model field, native orientation, an independent asinh stretch and the 99.7th percentile as the bright limit. Added the angular scale from the model metadata. This is a relative CLOUDY-based pilot with assumed gas geometry and amplitudes.",
+    "src": "/images/research/agn/13_hydrogen_cone.png",
+    "width": 1920,
+    "height": 2280,
+    "id": "hydrogen-cone"
+  },
+  {
+    "title": "Where is the ionization cone?",
+    "kind": "Simulation",
+    "caption": "The cyan outline marks the geometry prescribed in a simulated infrared image. Some gas glows outside the outline, and other regions inside it are faint. This makes the boundary difficult to infer from brightness alone.",
+    "alt": "Infrared simulation with a cyan bicone outline and explanatory text.",
+    "changes": "Copied the original PNG byte for byte. The source poster uses a shared false-color stretch and the saved binary mask. It comes from the earlier soft-gas model. Image 13 uses the revised projection of the same underlying scene.",
+    "src": "/images/research/agn/14_infrared_mask.png",
+    "width": 1200,
+    "height": 800,
+    "id": "infrared-mask"
+  },
+  {
+    "title": "A 90° test for the model",
+    "kind": "JWST and model predictions",
+    "caption": "Rotate the image by a quarter turn and the predicted axis should turn with it. Here it moved only 6.3°. The dashed middle outline shows where the original prediction would land after the turn. The last panel shows the new prediction.",
+    "alt": "Original JWST prediction, expected rotated outline and actual prediction after rotation.",
+    "changes": "Copied the original PNG byte for byte. The source uses one brightness stretch, an exact quarter turn and a fixed coordinate frame. The middle outline is a consistency check. The near-infrared image is the observed NGC 1068 cutout, and the outlines are model outputs.",
+    "src": "/images/research/agn/15_rotation_test.png",
+    "width": 3225,
+    "height": 1350,
+    "id": "rotation-test"
+  }
+]

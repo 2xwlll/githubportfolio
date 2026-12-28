@@ -1,9 +1,19 @@
 [
   {
+    "date": "2026-12-27",
+    "topic": "Active galactic nuclei",
+    "title": "What does a one-sided cone look like?",
+    "summary": "I compared Hubble images of NGC 1068 and Circinus with simulated gas at their published viewing angles. In the inner 40 parsecs of Circinus, the opposite sector had about 3% as much positive residual light as the near side. The median simulated bicone gave 93%. This motivates testing how a faint second lobe affects the recovered geometry.",
+    "link": {
+      "label": "View the matched images",
+      "url": "/research/agn/gallery#matched-viewing-angles"
+    }
+  },
+  {
     "date": "2026-12-24",
     "topic": "Active galactic nuclei",
     "title": "Mask overlap and opening-angle error",
-    "summary": "I softened the edges of simulated cones while keeping their geometry and total light fixed. Retraining improved pixel overlap, but mean opening error rose by 2.13°. When I supplied the true nucleus location, the error fell to 2.54°.",
+    "summary": "I softened the edges of simulated cones while keeping their geometry and total light fixed. Retraining improved pixel overlap, but mean opening error rose by 2.13°. When I supplied the reference nucleus heatmap to the fitter, the error fell to 2.54°.",
     "link": {
       "label": "Measure the cones and inspect the results",
       "url": "/observatory/cones/angles"

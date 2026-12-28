@@ -13,7 +13,7 @@ Astrophysics undergraduate researcher working at the intersection of:
 
 ## Research
 
-- Little Red Dots & AGN
+- [AGN ionization cone recovery and outreach gallery](docs/agn-research.md)
 - AI for Astronomy
 - Technosignature Searches
 - Scientific Machine Learning
