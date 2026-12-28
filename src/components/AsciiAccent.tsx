@@ -127,7 +127,8 @@ const drawings = {
          /|\
         / | \
        /  |  \
-      /   |   \`,
+      /   |   \
+     '    '    '`,
   envelope: String.raw`.--------.
 |\      /|
 |  \__/  |
