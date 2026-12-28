@@ -7,6 +7,7 @@ import AsciiAccent from "@/components/AsciiAccent";
 import Navbar from "@/components/Navbar";
 import { getResearchTopic, researchTopics } from "@/lib/research";
 import AgnResearch from "@/components/AgnResearch";
+import SetiResearch from "@/components/SetiResearch";
 import SetiResults from "@/components/SetiResults";
 
 type Props = { params: Promise<{ topic: string }> };
@@ -30,6 +31,7 @@ export default async function ResearchTopicPage({ params }: Props) {
   const item = getResearchTopic((await params).topic);
   if (!item) notFound();
   if (item.slug === "agn") return <AgnResearch topic={item} />;
+  if (item.slug === "seti") return <SetiResearch topic={item} />;
 
   const { featuredResult } = item;
   const featuredResources = item.resources?.filter(resource => resource.featured) ?? [];
