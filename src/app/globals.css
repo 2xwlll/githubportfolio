@@ -333,7 +333,7 @@
   }
 
   .ascii-planet, .ascii-orbit, .ascii-satellite, .ascii-frog { animation: ascii-drift 6s ease-in-out infinite; }
-  .ascii-comet, .ascii-rocket { animation: ascii-glide 5s ease-in-out infinite; }
+  .ascii-rocket { animation: ascii-glide 5s ease-in-out infinite; }
   .ascii-stars, .ascii-signal, .ascii-nebula { animation: ascii-pulse 4s ease-in-out infinite; }
   .ascii-lab-illustration { animation: ascii-drift 9s ease-in-out infinite; }
 }
