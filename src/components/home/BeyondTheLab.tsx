@@ -40,9 +40,11 @@ export default function BeyondTheLab() {
 
         <div className="grid gap-5 md:grid-cols-3">
         {pillars.map((pillar) => (
-          <div
+          <Link
             key={pillar.title}
-            className="motion-card rounded-3xl border border-white/10 bg-slate-900/70 p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-300"
+            href={pillar.href}
+            aria-label={`${pillar.title}: ${pillar.link}`}
+            className="group motion-card rounded-3xl border border-white/10 bg-slate-900/70 p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
           >
             <div className="flex items-start justify-between gap-5">
               <h3 className="text-2xl font-extrabold tracking-tight text-white">
@@ -61,13 +63,10 @@ export default function BeyondTheLab() {
               {pillar.text}
             </p>
 
-            <Link
-              href={pillar.href}
-              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-cyan-200 transition hover:gap-3"
-            >
+            <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-cyan-200 transition group-hover:gap-3">
               {pillar.link} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+            </span>
+          </Link>
         ))}
         </div>
       </div>
